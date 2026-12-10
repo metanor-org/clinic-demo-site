@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahram Alnahda Medical Complex · مجمع أهرام النهضة الطبي</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap">
+<script>
+  (function(){var l='bn';try{var q=(location.search.match(/[?&]lang=(en|ar|bn)\b/)||[])[1];var s=q||localStorage.getItem('ahramSiteLang');if(s==='en'||s==='bn'||s==='ar')l=s;}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();
+</script>
+<style>
+  /* Ahram Alnahda prototype, built on the Metanor clinic website template.
+     Brand taken from the clinic's own posters: deep green, stepped gold pyramid, cream. */
+  :root {
+    color-scheme: light;
+    --ink: #0e3d2e;
+    --ink-deep: #0a2a20;
+    --green: #17604a;
+    --green-soft: #dbe9df;
+    --green-pale: #eef5ef;
+    --ground: #fbf5e4;
+    --white: #ffffff;
+    --line: #e7dcbd;
+    --muted: #586a5f;
+    --gold: #e3c47e;
+    --gold-mid: #d8b468;
+    --gold-deep: #b48a3a;
+    --wa: #128c5e;
+    --sample: #8c6214;
+    --display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  html[lang="ar"] { --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  html[lang="bn"] { --display: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; --body: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.7 var(--body); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.25; }
+  h1, h2 { text-wrap: balance; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.65rem); color: var(--ink-deep); }
+  h3 { font-size: 1.12rem; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
+  .wrap { width: min(1200px, 100%); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  section { padding-block: clamp(52px, 7vw, 92px); }
+  .eyebrow { font-family: var(--display); font-size: .95rem; font-weight: 500; color: var(--gold-deep); }
+  .head { display: grid; gap: 10px; max-width: 660px; margin-bottom: clamp(26px, 4vw, 42px); }
+  .head.center { margin-inline: auto; text-align: center; justify-items: center; }
+  .head p:not(.eyebrow) { color: var(--muted); }
+  .sample { font-size: .84rem; color: var(--sample); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border: 1px solid transparent; border-radius: 10px; font-family: var(--display); font-weight: 500; font-size: .98rem; text-decoration: none; white-space: nowrap; transition: background .18s, border-color .18s; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { background: #0e7850; }
+  .btn-gold { background: var(--gold); color: var(--ink-deep); }
+  .btn-gold:hover { background: var(--gold-mid); }
+  .btn-ghost { border-color: rgba(255,255,255,.6); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--ink); }
+
+  .proto { background: var(--ink-deep); color: #d5e3d9; font-size: .84rem; text-align: center; padding: 7px 16px; }
+  .proto a { color: var(--gold); font-weight: 600; margin-inline-start: 8px; white-space: nowrap; }
+
+  /* Logo: stepped gold pyramid with the green R, as on the clinic's signage */
+  .mark { flex: none; width: 54px; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+
+  .nav-shell { position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 20; margin-top: 14px; }
+  .bar { display: flex; align-items: center; gap: 20px; min-height: 70px; padding-inline: 18px; background: rgba(255,255,255,.97); border-radius: 16px; box-shadow: 0 10px 28px -16px rgba(10,42,32,.45); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+  .brand b { font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.2; display: block; white-space: nowrap; color: var(--ink-deep); }
+  .brand small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  nav.links { display: flex; gap: 20px; margin-inline-start: auto; font-size: .94rem; }
+  nav.links a { text-decoration: none; white-space: nowrap; }
+  nav.links a:hover { color: var(--green); }
+  .langs { display: flex; flex: none; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .langs button { background: none; border: 0; padding: 6px 11px; font-size: .86rem; font-weight: 600; min-height: 40px; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .bar .btn { min-height: 44px; padding: 8px 16px; font-size: .92rem; }
+
+  /* Hero: the clinic's stepped pyramid, carrying what it offers every day */
+  .hero { padding-block: 14px 0; }
+  .hero-card { position: relative; border-radius: 24px; overflow: hidden; background: var(--ink); color: #fff; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 48px); padding: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 60px) clamp(78px, 8vw, 104px); }
+  .hero-card { background: var(--ink) url("assets/photos/clinic-front.jpg") 60% 45% / cover no-repeat; }
+  .hero-card::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(5,14,11,.92) 0%, rgba(5,14,11,.78) 34%, rgba(5,14,11,.25) 62%, rgba(5,14,11,0) 82%), linear-gradient(0deg, rgba(5,14,11,.45), transparent 30%); }
+  html[dir="rtl"] .hero-card { background-position: 40% 45%; }
+  html[dir="rtl"] .hero-card::before { background: linear-gradient(270deg, rgba(5,14,11,.92) 0%, rgba(5,14,11,.78) 34%, rgba(5,14,11,.25) 62%, rgba(5,14,11,0) 82%), linear-gradient(0deg, rgba(5,14,11,.45), transparent 30%); }
+  .hero-copy { position: relative; display: grid; gap: 16px; justify-items: start; }
+  .hero-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; color: var(--gold); letter-spacing: .01em; }
+  html[lang="ar"] .hero-name { font-family: var(--display); font-size: 1.05rem; }
+  h1 { font-size: clamp(2rem, 3.9vw, 3.15rem); font-weight: 600; }
+  .lede { font-size: 1.1rem; max-width: 34em; color: #e2ede6; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .pyramid { position: relative; display: grid; justify-items: center; gap: 7px; padding-top: 6px; }
+  .pyramid .apex { width: 0; height: 0; border-inline: 44px solid transparent; border-bottom: 62px solid var(--gold); filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+  .pyramid .step { display: grid; gap: 1px; text-align: center; color: var(--ink-deep); background: linear-gradient(180deg, var(--gold) 0%, var(--gold-mid) 100%); border-radius: 6px; padding: 12px 18px; box-shadow: 0 8px 18px -12px rgba(0,0,0,.5); }
+  .pyramid .step b { font-family: var(--display); font-weight: 600; font-size: clamp(1.02rem, 1.7vw, 1.28rem); line-height: 1.3; }
+  .pyramid .step span { font-size: .9rem; line-height: 1.4; color: #3d3a22; }
+  .pyramid .s1 { width: 58%; }
+  .pyramid .s2 { width: 78%; }
+  .pyramid .s3 { width: 98%; background: linear-gradient(180deg, var(--gold-mid) 0%, var(--gold-deep) 100%); }
+  .pyramid .note { font-size: .82rem; color: #c9dacf; margin-top: 6px; text-align: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pyramid > * { opacity: 0; transform: translateY(14px); animation: rise .55s cubic-bezier(.2,.7,.2,1) forwards; }
+    .pyramid .apex { animation-delay: .05s; } .pyramid .s1 { animation-delay: .18s; } .pyramid .s2 { animation-delay: .31s; } .pyramid .s3 { animation-delay: .44s; } .pyramid .note { animation-delay: .6s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+
+  .facts-strip { position: relative; z-index: 2; margin-top: -48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--white); border-radius: 18px; box-shadow: 0 18px 38px -24px rgba(10,42,32,.5); margin-inline: clamp(12px, 3vw, 40px); }
+  .fact { padding: 20px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+  .fact + .fact { border-inline-start: 1px solid var(--line); }
+  .fact span { font-family: var(--display); font-size: .88rem; color: var(--gold-deep); }
+  .fact p { font-size: .96rem; line-height: 1.5; }
+  .fact a { text-decoration: none; unicode-bidi: isolate; direction: ltr; display: inline-block; }
+
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 6vw, 76px); align-items: center; }
+  .intro-copy { display: grid; gap: 14px; justify-items: start; }
+  .intro-copy p:not(.eyebrow) { color: var(--muted); }
+  .intro-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: end; }
+  .intro-photos img { width: 100%; object-fit: cover; border-radius: 18px; }
+  .intro-photos img:first-child { aspect-ratio: 4 / 4.5; }
+  .intro-photos img:last-child { aspect-ratio: 4 / 5; }
+
+  .featured { background: var(--white); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
+  .fact-map { color: inherit !important; text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: var(--gold); }
+  .fact-map::after { content: "\00a0↗"; font-size: .85em; }
+  .card { position: relative; border: 0; padding: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ink); text-align: start; color: #fff; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .card:hover img { transform: scale(1.04); }
+  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,42,32,.9), rgba(10,42,32,0) 58%); }
+  .card.plain { background: var(--ink) repeating-linear-gradient(180deg, transparent 0 22px, rgba(227,196,126,.07) 22px 26px); }
+  .card.plain::before { content: ""; position: absolute; top: 18%; left: 50%; translate: -50% 0; width: 0; height: 0; border-inline: 54px solid transparent; border-bottom: 78px solid var(--gold); opacity: .9; }
+  .card.plain.rose::before { border-bottom-color: #e8b9a6; }
+  .card span { position: absolute; z-index: 1; inset-inline: 18px; bottom: 16px; display: grid; gap: 1px; }
+  .card b { font-family: var(--display); font-weight: 500; font-size: 1.2rem; line-height: 1.3; }
+  .card small { font-size: .9rem; color: #e6efe9; }
+  .card em { font-style: normal; justify-self: start; margin-bottom: 6px; background: var(--gold); color: var(--ink-deep); font-size: .8rem; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
+
+  .svc-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: clamp(16px, 3vw, 32px); align-items: start; }
+  .svc-panel { background: var(--white); border-radius: 20px; padding: clamp(10px, 2vw, 16px) clamp(20px, 3vw, 34px); box-shadow: 0 16px 34px -28px rgba(10,42,32,.6); min-height: 300px; }
+  .svc-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .svc-row:last-child { border-bottom: 0; }
+  .svc-row p { grid-column: 1 / -1; color: var(--muted); font-size: .94rem; }
+  .svc-tabs { display: grid; gap: 10px; }
+  .svc-tabs button { background: var(--green-soft); border: 0; border-radius: 14px; padding: 16px 20px; text-align: start; font-family: var(--display); font-weight: 500; font-size: 1.04rem; color: var(--ink); transition: background .18s; }
+  .svc-tabs button:hover { background: #c9ddcf; }
+  .svc-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .svc-note { text-align: center; margin-top: 18px; }
+
+  .finder { background: var(--green-pale); }
+  .finder-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+  .finder-photo { width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; border-radius: 22px; }
+  .finder-box { display: grid; gap: 16px; min-width: 0; }
+  .concerns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .concerns button { background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 7px 16px; font-size: .95rem; min-height: 42px; }
+  .concerns button:hover { border-color: var(--green); }
+  .concerns button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .result { background: var(--white); border-radius: 18px; padding: clamp(18px, 3vw, 26px); display: grid; gap: 10px; }
+  .result h3 { font-size: 1.32rem; color: var(--ink-deep); }
+  .result p { color: var(--muted); font-size: .98rem; }
+  .result dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .result dl div { background: var(--ground); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+  .result dt { font-size: .82rem; color: var(--muted); }
+  .result dd { margin: 0; font-weight: 600; }
+  .result .btn { justify-self: start; }
+
+  .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 24px); }
+  .doc { background: var(--white); border-radius: 20px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 16px 34px -30px rgba(10,42,32,.7); }
+  .doc-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; background: var(--cream); }
+  .doc-face { aspect-ratio: 4 / 5; background: var(--ink) repeating-linear-gradient(180deg, transparent 0 18px, rgba(227,196,126,.08) 18px 21px); display: grid; place-items: center; }
+  .doc-face b { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink-deep); font-family: var(--display); font-weight: 600; font-size: 1.7rem; }
+  .doc-copy { display: grid; gap: 4px; align-content: start; padding: 16px 18px 20px; }
+  .doc-copy h3 { font-size: 1.1rem; color: var(--ink-deep); }
+  .doc-copy .role { color: var(--green); font-weight: 500; }
+  .doc-copy p { color: var(--muted); font-size: .96rem; }
+  .doc-hours { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+  .doc-hours span { font-size: .78rem; color: var(--muted); }
+  .doc-hours p { color: var(--ink) !important; font-size: .92rem !important; line-height: 1.45; }
+  .team-note { text-align: center; margin-top: 18px; }
+
+  .why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 6vw, 72px); align-items: center; }
+  .why-grid { align-items: start; }
+  .reviews { display: grid; gap: 12px; }
+  .rev-head { display: flex; align-items: center; gap: 14px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px 20px; text-decoration: none; }
+  .rev-head .score { font-family: var(--display); font-weight: 600; font-size: 2.4rem; line-height: 1; color: var(--gold); }
+  .rev-head .meta { display: grid; gap: 2px; }
+  .rev-head .meta b { font-family: var(--display); font-weight: 500; font-size: 1.02rem; }
+  .rev-head .meta small { color: #c9dacf; font-size: .86rem; }
+  .rev-head .go { margin-inline-start: auto; color: var(--gold); font-size: .86rem; white-space: nowrap; }
+  .stars { color: #e3b23c; letter-spacing: 2px; font-size: .95rem; line-height: 1; }
+  .rev { background: var(--ground); border-radius: 18px; padding: 18px 20px; display: grid; gap: 10px; margin: 0; }
+  .rev blockquote { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.65; }
+  .rev figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .86rem; color: var(--muted); }
+  .rev figcaption b { color: var(--ink-deep); font-weight: 600; font-size: .92rem; }
+  .rev .src { display: inline-flex; align-items: center; gap: 5px; }
+  .rev .src i { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; background: #fff; border: 1px solid var(--line); font-style: normal; font-weight: 700; font-size: .68rem; color: #4285f4; }
+  .why details { border-bottom: 1px solid var(--line); padding-block: 15px; }
+  .why summary { font-family: var(--display); font-size: 1.18rem; cursor: pointer; color: var(--ink); }
+  .why details:not([open]) summary { color: var(--muted); }
+  .why details p { color: var(--muted); margin-top: 6px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 3vw, 30px); counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; gap: 6px; align-content: start; }
+  .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--ink-deep); display: grid; place-items: center; font-family: var(--display); font-weight: 600; }
+  .steps p { font-size: .96rem; color: var(--muted); }
+
+  .book-wrap { padding-top: 0; }
+  .book-card { background: var(--ink); color: #fff; border-radius: 24px; padding: clamp(24px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+  .book-copy { display: grid; gap: 14px; justify-items: start; }
+  .book-copy h2 { color: #fff; }
+  .book-copy p { color: #d3e4da; }
+  .visit { background: rgba(255,255,255,.06); border: 1px solid rgba(227,196,126,.35); border-radius: 18px; padding: clamp(18px, 3vw, 26px); display: grid; gap: 14px; }
+  .visit div { display: grid; gap: 2px; }
+  .visit span { font-size: .85rem; color: var(--gold); font-family: var(--display); }
+  .visit p { color: #eef5f0; }
+  .visit a { color: #fff; }
+  .visit a.btn { color: var(--ink-deep); }
+  .visit .num { unicode-bidi: isolate; direction: ltr; display: inline-block; font-variant-numeric: tabular-nums; }
+
+  .book-card { align-items: start; }
+  .book-side { display: grid; gap: 18px; }
+  .wa-alt { display: grid; gap: 10px; justify-items: start; padding-top: 18px; border-top: 1px solid rgba(227,196,126,.3); }
+  .wa-alt b { font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
+  .wa-alt p { color: #d3e4da; font-size: .95rem; }
+  form.book { background: var(--white); color: var(--ink); border-radius: 18px; padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  form.book h3 { grid-column: 1 / -1; font-size: 1.3rem; color: var(--ink-deep); }
+  .field { display: grid; gap: 5px; min-width: 0; }
+  .field label { font-size: .9rem; font-weight: 500; }
+  .field label small { color: var(--muted); font-weight: 400; }
+  .field input, .field select, .field textarea { width: 100%; border: 1px solid #cfd6c9; border-radius: 10px; padding: 10px 12px; min-height: 46px; background: #fff; font: inherit; font-size: 16px; color: inherit; }
+  .field textarea { min-height: 76px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--gold-deep); outline-offset: 1px; border-color: transparent; }
+  .field input:user-invalid { border-color: #b3261e; }
+  .wide { grid-column: 1 / -1; }
+  form.book [hidden] { display: none; }
+  form.book .btn { width: 100%; }
+  .form-note { grid-column: 1 / -1; font-size: .84rem; color: var(--muted); }
+  .done { grid-column: 1 / -1; display: grid; gap: 8px; background: var(--green-pale); border-radius: 12px; padding: 18px; }
+  .done b { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--ink-deep); }
+  .done p { color: var(--muted); font-size: .95rem; }
+  form.book .done .btn { justify-self: start; width: auto; }
+  .faq { max-width: 800px; margin-inline: auto; }
+  .faq details { border-bottom: 1px solid var(--line); padding-block: 14px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { color: var(--muted); margin-top: 8px; }
+
+  footer { background: var(--white); border-top: 1px solid var(--line); padding-block: 30px 96px; font-size: .9rem; color: var(--muted); }
+  .foot { display: grid; grid-template-columns: auto 1fr; gap: 18px 28px; align-items: start; }
+  .foot .mark { width: 64px; }
+  .foot-cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; }
+  .foot-cols div { display: grid; gap: 2px; }
+  .foot-cols b { color: var(--ink); font-family: var(--display); font-weight: 500; }
+  .foot a { text-decoration: none; }
+  .socials { display: flex; gap: 8px; margin-top: 6px; }
+  .socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--ground); color: var(--ink); border: 1px solid var(--line); transition: background .18s, color .18s; }
+  .socials a:hover { background: var(--ink); color: var(--gold); }
+  .socials svg { width: 20px; height: 20px; }
+  .visit .socials, .foot-cols .socials { display: flex; gap: 8px; }
+  .socials.on-dark a { background: rgba(255,255,255,.08); border-color: rgba(227,196,126,.35); color: #fff; }
+  .socials.on-dark a:hover { background: var(--gold); color: var(--ink-deep); }
+  .foot a:hover { color: var(--green); }
+  .ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+
+  .float { position: fixed; inset-inline-end: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 30; box-shadow: 0 10px 24px -8px rgba(10,42,32,.55); }
+
+  .wa-pop { border: 0; border-radius: 18px; padding: 26px; width: min(420px, calc(100vw - 32px)); color: var(--ink); background: var(--white); }
+  .wa-pop::backdrop { background: rgba(10,42,32,.62); }
+  .wa-pop h2 { font-size: 1.32rem; margin-bottom: 10px; }
+  .wa-pop p { color: var(--muted); margin-bottom: 18px; }
+  .wa-pop .btn { width: 100%; }
+
+  .lang-pick { border: 0; border-radius: 24px; padding: clamp(24px, 4vw, 36px); width: min(440px, calc(100vw - 32px)); background: var(--white); color: var(--ink); text-align: center; box-shadow: 0 30px 80px -30px rgba(10,42,32,.55); }
+  .lang-pick::backdrop { background: rgba(10,42,32,.66); backdrop-filter: blur(4px); }
+  .lang-pick .mark { width: 150px; aspect-ratio: auto; display: block; margin: 0 auto 14px; }
+  .lang-pick .pick-name { font-family: var(--display); font-weight: 600; color: var(--ink-deep); margin-bottom: 14px; display: grid; }
+  .lang-pick .pick-name span + span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; color: var(--gold-deep); }
+  .lang-pick h2 { display: grid; gap: 2px; font-size: 1.1rem; line-height: 1.45; margin-bottom: 18px; }
+  .lang-pick h2 span + span { font-size: .95rem; color: var(--muted); font-weight: 500; }
+  .pick-list { display: grid; gap: 10px; }
+  .pick-list button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--ground); transition: background .2s, border-color .2s; }
+  .pick-list button b { font-size: 1.1rem; font-weight: 600; }
+  .pick-list button span { color: var(--muted); font-size: .92rem; }
+  .pick-list button:hover { border-color: var(--green); background: var(--green-pale); }
+  .pick-list button.is-current { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+  @media (min-width: 981px) {
+    .hero-card { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); align-items: start; min-height: 520px; }
+    html[dir="rtl"] .hero-card { grid-template-columns: minmax(0, 500px) minmax(0, 1fr); background-size: 140% auto; background-position: 100% 45%; }
+    .hero h1 { font-size: clamp(2.2rem, 3.3vw, 2.75rem); line-height: 1.12; }
+    .pyramid { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 0; padding-top: 2px; animation: none; }
+    .pyramid > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .pyramid .apex, .pyramid .note, .pyramid .step span { display: none; }
+    .pyramid .step { width: auto !important; padding: 0; background: none !important; border: 0; box-shadow: none; border-radius: 0; text-align: start; }
+    .pyramid .step + .step { padding-inline-start: 14px; margin-inline-start: 14px; border-inline-start: 1px solid rgba(227,196,126,.5); }
+    .pyramid .step b { font-family: var(--body); font-size: .95rem; font-weight: 500; color: var(--gold); line-height: 1.4; }
+  }
+  @media (max-width: 980px) {
+    nav.links { display: none; }
+    .langs { margin-inline-start: auto; }
+    .hero-card { grid-template-columns: minmax(0, 1fr); background: var(--ink) url("assets/photos/clinic-front-sm.jpg") 50% 0 / 100% auto no-repeat; padding-top: calc((100vw - 40px) * .5625 + 4px) !important; }
+    html[dir="rtl"] .hero-card { background-position: 50% 0; background-size: 100% auto; }
+    .hero-card::before, html[dir="rtl"] .hero-card::before { background: linear-gradient(180deg, rgba(14,61,46,0) 0, rgba(14,61,46,0) calc((100vw - 40px) * .3), var(--ink) calc((100vw - 40px) * .56)); }
+    .pyramid { max-width: 460px; width: 100%; justify-self: center; }
+    .facts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact:nth-child(3) { border-inline-start: 0; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro-grid, .svc-grid, .finder-grid, .why-grid, .book-card { grid-template-columns: minmax(0, 1fr); }
+    .book-side { display: contents; }
+    .book-copy { order: 0; } form.book { order: 1; } .wa-alt { order: 2; } .visit { order: 3; }
+    .svc-tabs { order: -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .finder-photo { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 680px) {
+    .bar { gap: 10px; padding-inline: 12px; }
+    .bar .btn { display: none; }
+    .brand { flex: 1; }
+    .brand small { display: none; }
+    .brand b { white-space: normal; font-size: .92rem; }
+    .facts-strip { grid-template-columns: minmax(0, 1fr); }
+    .fact + .fact { border-inline-start: 0; border-top: 1px solid var(--line); }
+    .svc-tabs { grid-template-columns: minmax(0, 1fr); }
+    .svc-tabs button { padding: 12px 14px; font-size: .95rem; }
+    .result dl { grid-template-columns: minmax(0, 1fr); }
+    form.book { grid-template-columns: minmax(0, 1fr); }
+    .pyramid .s1 { width: 74%; } .pyramid .s2 { width: 88%; } .pyramid .s3 { width: 100%; }
+    .pyramid .step { padding: 10px 12px; }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    /* phone layout */
+    section { padding-block: 44px; }
+    h2 { font-size: clamp(1.5rem, 6.4vw, 1.8rem); }
+    .head { margin-bottom: 22px; }
+    .brand .mark { width: 44px; }
+    .brand b { font-size: .86rem; line-height: 1.25; }
+    .langs button { padding: 7px 9px; font-size: .85rem; }
+    .hero-card { padding: 26px 20px 72px; gap: 22px; border-radius: 20px; }
+    .hero h1 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); }
+    .hero-copy .btn { flex: 1 1 auto; justify-content: center; }
+    .pyramid { gap: 5px; }
+    .pyramid .apex { border-inline-width: 30px; border-bottom-width: 42px; }
+    .pyramid .step b { font-size: .98rem; }
+    .pyramid .step span { font-size: .82rem; }
+    .pyramid .note { display: none; }
+    .fact { padding: 14px 18px; }
+    .card span { inset-inline: 12px; bottom: 12px; }
+    .card b { font-size: 1.02rem; line-height: 1.25; }
+    .card small { font-size: .8rem; line-height: 1.35; }
+    .card em { font-size: .72rem; }
+    .svc-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px 4px; scroll-padding-inline: 20px; }
+    .svc-tabs::-webkit-scrollbar { display: none; }
+    .svc-tabs button { flex: none; white-space: nowrap; border-radius: 22px; padding: 10px 16px; font-size: .95rem; scroll-snap-align: start; }
+    .svc-panel { min-height: 0; padding: 4px 18px; border-radius: 16px; }
+    .svc-row { padding: 13px 0; }
+    .finder-photo { display: none; }
+    .concerns button { padding: 6px 13px; font-size: .9rem; min-height: 40px; }
+    .result { padding: 18px; }
+    .result .btn { width: 100%; justify-content: center; }
+    .team-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .doc { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: none; border-radius: 16px; }
+    .doc-photo, .doc-face { aspect-ratio: auto; height: 100%; min-height: 150px; }
+    .doc-face b { width: 52px; height: 52px; font-size: 1.1rem; }
+    .doc-copy { padding: 14px 16px; align-content: center; }
+    .doc-copy h3 { font-size: 1.02rem; line-height: 1.3; }
+    .doc-copy .role { font-size: .9rem; }
+    .doc-hours { margin-top: 6px; padding-top: 8px; }
+    .doc-hours p { font-size: .86rem !important; }
+    .intro-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+    .intro-photos img:first-child, .intro-photos img:last-child { aspect-ratio: 4 / 5; border-radius: 16px; }
+    .why-grid .reviews { order: 1; }
+    .rev-head .go { display: none; }
+    .rev-head .score { font-size: 2rem; }
+    .rev { padding: 16px; }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .steps li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
+    .steps li::before { grid-row: span 2; }
+    .book-card { padding: 22px 16px; border-radius: 20px; }
+    form.book { padding: 18px 16px; }
+    .wa-alt .btn, .visit .btn { width: 100%; justify-content: center; }
+    .faq summary { padding-block: 4px; }
+  }
+  /* hero key points: slim gold line on every screen size */
+  .hero-card .pyramid { max-width: none; width: auto; justify-self: start; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 0; padding-top: 2px; }
+  .hero-card .pyramid > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .hero-card .pyramid .apex, .hero-card .pyramid .note, .hero-card .pyramid .step span { display: none; }
+  .hero-card .pyramid .step { width: auto !important; padding: 0 !important; background: none !important; border: 0; box-shadow: none; border-radius: 0; text-align: start; }
+  .hero-card .pyramid { gap: 6px 18px; }
+  .hero-card .pyramid .step { display: inline-flex !important; align-items: center; gap: 8px; }
+  .hero-card .pyramid .step::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex: none; }
+  .hero-card .pyramid .step b { font-family: var(--body); font-size: .92rem; font-weight: 500; color: var(--gold); line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card img, .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d792"/><stop offset=".55" stop-color="#c99f4c"/><stop offset="1" stop-color="#8f6a26"/></linearGradient>
+    <clipPath id="tri"><path d="M22 2 43 38H1z"/></clipPath>
+    <symbol id="logo" viewBox="0 0 54 40">
+      <g clip-path="url(#tri)">
+        <rect width="54" height="40" fill="url(#gGold)"/>
+        <path d="M0 13.2h54M0 21.4h54M0 29.6h54" stroke="#fbf5e4" stroke-width="1.6" opacity=".85"/>
+      </g>
+      <text x="38" y="35" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="30" fill="#0e3d2e" stroke="#c99f4c" stroke-width=".8">R</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="proto"><span data-t="proto"></span> <a href="https://metanor.org" target="_blank" rel="noopener" data-t="back"></a></div>
+
+<dialog class="lang-pick" id="langPick" aria-labelledby="pickTitle">
+  <img class="mark mark-full" src="assets/logo-full.png" alt="مجمع أهرام النهضة الطبي · Ahram Alnahda Medical Complex">
+  <h2 id="pickTitle"><span lang="bn">আপনার ভাষা বেছে নিন</span><span lang="ar" dir="rtl">اختر لغتك</span><span lang="en">Choose your language</span></h2>
+  <div class="pick-list">
+    <button type="button" data-pick="bn" lang="bn"><b>বাংলা</b><span>স্বাগতম</span></button>
+    <button type="button" data-pick="ar" lang="ar" dir="rtl"><b>العربية</b><span>أهلاً بك</span></button>
+    <button type="button" data-pick="en" lang="en"><b>English</b><span>Welcome</span></button>
+  </div>
+</dialog>
+
+<dialog class="wa-pop" id="waPop" aria-labelledby="popTitle">
+  <h2 id="popTitle"></h2>
+  <p></p>
+  <button class="btn btn-wa" type="button" id="popClose" data-t="popClose"></button>
+</dialog>
+
+<div class="wrap nav-shell">
+  <header class="bar">
+    <a class="brand" href="#top">
+      <img class="mark" src="assets/logo-mark.png" alt="">
+      <span><b data-t="name"></b><small data-t="nameAlt"></small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services" data-t="navServices"></a>
+      <a href="#finder" data-t="navFinder"></a>
+      <a href="#team" data-t="navTeam"></a>
+      <a href="#faq" data-t="navFaq"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="bn">বাংলা</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <a class="btn btn-gold" href="#book" data-t="bookNow"></a>
+  </header>
+</div>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <p class="hero-name" data-t="heroName"></p>
+        <h1 data-t="h1"></h1>
+        <p class="lede" data-t="lede"></p>
+        <div class="cta">
+          <a class="btn btn-wa wa-link" href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.2-.4-.3Z"/></svg><span data-t="waCta"></span></a>
+        </div>
+      </div>
+      <div class="pyramid" aria-label="At a glance">
+        <div class="apex" aria-hidden="true"></div>
+        <div class="step s1"><b data-t="o1"></b><span data-t="o1s"></span></div>
+        <div class="step s2"><b data-t="o2"></b><span data-t="o2s"></span></div>
+        <div class="step s3"><b data-t="o3"></b><span data-t="o3s"></span></div>
+        <p class="note" data-t="offerNote"></p>
+      </div>
+    </div>
+    <div class="facts-strip" id="facts"></div>
+  </div>
+
+  <section>
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <p class="eyebrow" data-t="introEye"></p>
+        <h2 data-t="introTitle"></h2>
+        <p data-t="introText"></p>
+        <a class="btn btn-green" href="#services" data-t="introCta"></a>
+      </div>
+      <div class="intro-photos">
+        <img src="assets/photos/lab.jpg" data-alt="altLab" loading="lazy">
+        <img src="assets/photos/bp.jpg" data-alt="altBp" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow" data-t="featEye"></p><h2 data-t="featTitle"></h2></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow" data-t="svcEye"></p><h2 data-t="svcTitle"></h2><p data-t="svcIntro"></p></div>
+      <div class="svc-grid">
+        <div class="svc-panel" id="svcPanel" role="tabpanel"></div>
+        <div class="svc-tabs" id="svcTabs" role="tablist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finder" id="finder">
+    <div class="wrap finder-grid">
+      <img class="finder-photo" src="assets/photos/stethoscope.jpg" data-alt="altSteth" loading="lazy">
+      <div class="finder-box">
+        <div class="head" style="margin:0"><p class="eyebrow" data-t="finderEye"></p><h2 data-t="finderTitle"></h2></div>
+        <div class="concerns" id="concerns"></div>
+        <div class="result" aria-live="polite">
+          <h3 id="rTitle"></h3>
+          <p id="rText"></p>
+          <dl>
+            <div><dt data-t="factWho"></dt><dd id="rWho"></dd></div>
+          </dl>
+          <p class="sample" data-t="finderNote"></p>
+          <a class="btn btn-wa wa-link" href="#book" data-t="finderCta"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow" data-t="teamEye"></p><h2 data-t="teamTitle"></h2></div>
+      <div class="team-grid" id="doctors"></div>
+      <p class="sample team-note" data-t="teamNote"></p>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap why-grid">
+      <div class="reviews" id="reviews"></div>
+      <div>
+        <div class="head" style="margin-bottom:12px"><p class="eyebrow" data-t="whyEye"></p><h2 data-t="whyTitle"></h2></div>
+        <div id="whyList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head center"><p class="eyebrow" data-t="jEye"></p><h2 data-t="jTitle"></h2></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="book-wrap" id="book">
+    <div class="wrap">
+      <div class="book-card">
+        <div class="book-side">
+          <div class="book-copy">
+            <h2 data-t="bookTitle"></h2>
+            <p data-t="bookIntro"></p>
+          </div>
+          <div class="wa-alt">
+            <b data-t="waAltTitle"></b>
+            <p data-t="waAltText"></p>
+            <a class="btn btn-wa wa-link" href="#book" data-t="waCta"></a>
+          </div>
+          <div class="visit">
+            <div><span data-t="vPhone"></span><p><a class="num" href="tel:+966557496343">055 749 6343</a> · <span data-t="vPhoneNote" style="color:inherit;font-family:inherit;font-size:inherit"></span></p></div>
+            <div><span data-t="vGyn"></span><p><a class="num" href="tel:+966552709960">055 270 9960</a></p></div>
+            <div><span data-t="vAddr"></span><p data-t="addr"></p></div>
+            <div><span data-t="fFollow"></span><div class="socials on-dark"><a href="https://www.facebook.com/ahramalnahda/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8z"/></svg></a><a href="https://www.instagram.com/ahramalnahdaclinic/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.7 6.6 2.6 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6Zm-2 9.2a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3.1 3.1 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></a><a href="https://www.tiktok.com/@ahramalnahdaclinic" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.2 6.2 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4Z"/></svg></a><a href="https://www.youtube.com/@AhramAlnahdaMedicalComplex/shorts" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg></a></div></div>
+            <a class="btn btn-gold" href="https://maps.app.goo.gl/u4CVNzzZfGwFT1ei7" target="_blank" rel="noopener" data-t="mapCta"></a>
+          </div>
+        </div>
+        <form class="book" id="bookForm" novalidate>
+          <h3 data-t="fTitle"></h3>
+          <div class="field"><label for="fName" data-t="fName"></label><input id="fName" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="fPhone" data-t="fPhone"></label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" pattern="[0-9+ ]{9,15}" required></div>
+          <div class="field wide"><label for="fDept" data-t="fDept"></label><select id="fDept" name="dept" required></select></div>
+          <div class="field"><label for="fDay" data-t="fDay"></label><select id="fDay" name="day" required></select></div>
+          <div class="field"><label for="fTime" data-t="fTime"></label><select id="fTime" name="time" required></select></div>
+          <div class="field wide"><label for="fNoteIn"><span data-t="fNote"></span> <small data-t="optional"></small></label><textarea id="fNoteIn" name="note"></textarea></div>
+          <button class="btn btn-green wide" type="submit" data-t="fSubmit"></button>
+          <p class="form-note" data-t="fPrivacy"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head center"><h2 data-t="faqTitle"></h2></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img class="mark" src="assets/logo-mark.png" alt="">
+    <div class="foot-cols">
+      <div><b data-t="name"></b><span data-t="addr"></span></div>
+      <div><b data-t="fContact"></b><a class="ltr" href="tel:+966557496343">055 749 6343</a><a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a></div>
+      <div><b data-t="fFollow"></b><div class="socials"><a href="https://www.facebook.com/ahramalnahda/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8z"/></svg></a><a href="https://www.instagram.com/ahramalnahdaclinic/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.7 6.6 2.6 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6Zm-2 9.2a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3.1 3.1 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></a><a href="https://www.tiktok.com/@ahramalnahdaclinic" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.2 6.2 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4Z"/></svg></a><a href="https://www.youtube.com/@AhramAlnahdaMedicalComplex/shorts" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg></a></div></div>
+      <div><b data-t="fLic"></b><span data-t="fLicText"></span></div>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-gold float" href="#book" data-t="bookNow"></a>
+
+<script>
+(() => {
+  // Clinic WhatsApp (055 749 6343). Booking requests and WhatsApp buttons go here.
+  const WHATSAPP_NUMBER = '966557496343';
+  const MAPS_URL = 'https://maps.app.goo.gl/u4CVNzzZfGwFT1ei7';
+
+  const T = {
+    bn: {
+      proto: 'আহরাম আল নাহদা মেডিকেল কমপ্লেক্সের জন্য প্রোটোটাইপ। সময় ও বিস্তারিত ক্লিনিক নিশ্চিত করবে।', back: 'Metanor',
+      popTitle: 'এই বোতামটি হোয়াটসঅ্যাপ খুলবে', popText: 'আসল ওয়েবসাইটে এই বোতাম রোগীর ফোনে সরাসরি ক্লিনিকের হোয়াটসঅ্যাপ চ্যাট খুলবে, মেসেজ লেখা অবস্থায়।', popClose: 'ঠিক আছে', waText: 'আসসালামু আলাইকুম, আমি অ্যাপয়েন্টমেন্ট বুক করতে চাই।',
+      name: 'আহরাম আল নাহদা মেডিকেল কমপ্লেক্স', nameAlt: 'مجمع أهرام النهضة الطبي · মদিনা', navServices: 'সেবাসমূহ', navFinder: 'কোন ডাক্তার?', navTeam: 'ডাক্তার', navFaq: 'প্রশ্নোত্তর', bookNow: 'বুক করুন',
+      heroName: 'Ahram Alnahda Medical Complex · মদিনা',
+      h1: 'পুরো পরিবারের চিকিৎসা, আপনার ভাষায় এক ঠিকানায়', lede: 'মদিনায় ডাক্তার, ল্যাব টেস্ট, এক্স-রে ও আল্ট্রাসাউন্ড। বাংলায় কথা বলুন, হোয়াটসঅ্যাপে সহজে বুক করুন।',
+      waCta: 'হোয়াটসঅ্যাপে বুক করুন', seeServices: 'সেবাগুলো দেখুন', waFloat: 'হোয়াটসঅ্যাপ',
+      o1: 'আপনার ভাষায়', o1s: 'বাংলা, আরবি ও ইংরেজি', o2: '১৪টি বিভাগ', o2s: 'বিশেষজ্ঞ ডাক্তার এক ছাদের নিচে', o3: 'ল্যাব, এক্স-রে ও আল্ট্রাসাউন্ড', o3s: 'সব টেস্ট ক্লিনিকেই', offerNote: 'হোয়াটসঅ্যাপে বা ফোনে বুক করুন, অথবা সরাসরি চলে আসুন।',
+      facts: [['সময়', 'প্রতিদিন সকাল ৮টা–রাত ১২টা · শুক্রবার বিকাল ৩টা–রাত ১১টা'], ['ঠিকানা', 'আজহারি, বীর ওসমান, মদিনা', 'map'], ['ভাষা', 'বাংলা, আরবি ও ইংরেজি'], ['জরুরি অবস্থা?', 'এখনই ৯৯৭ নম্বরে কল করুন']],
+      introEye: 'আহরাম আল নাহদায় স্বাগতম', introTitle: 'আপনার পরিবারের সব প্রয়োজন এক ছাদের নিচে', introText: 'সাধারণ চেকআপ থেকে বিশেষজ্ঞ, ল্যাব টেস্ট ও এক্স-রে পর্যন্ত, প্রতিটি ধাপ আমরা আপনার পছন্দের ভাষায় বুঝিয়ে বলি।', introCta: 'আমাদের সেবা দেখুন',
+      featEye: 'সবচেয়ে বেশি চাহিদা', featTitle: 'রোগীদের প্রতিদিনের প্রয়োজনীয় সেবা',
+      cards: [['general', 'stethoscope', 'জেনারেল মেডিসিন', 'প্রাপ্তবয়স্ক ও পরিবারের জন্য'], ['tests', 'lab', 'ল্যাব টেস্ট', 'ক্লিনিকেই পরীক্ষা'], ['special', 'womens-health', 'মহিলাদের স্বাস্থ্য', 'গাইনি ও গর্ভাবস্থার যত্ন'], ['special', 'dermatology', 'চর্মরোগ', 'ত্বকের চিকিৎসা ও যত্ন']],
+      svcEye: 'আমাদের সেবা', svcTitle: 'সব সেবা এক ঠিকানায়', svcIntro: 'একটি বিভাগ বেছে নিয়ে আমাদের সেবাগুলো দেখুন। বিস্তারিত জানতে রিসেপশনে যোগাযোগ করুন।',
+      finderEye: 'আমার কোন ডাক্তার দরকার?', finderTitle: 'কোন বিষয়ে ডাক্তার দেখাতে চান?', factWho: 'প্রস্তাবিত বিভাগ', finderNote: 'শুধু দিকনির্দেশনার জন্য, এটি রোগ নির্ণয় নয়। সঠিক পরীক্ষা ও চিকিৎসা ডাক্তার ঠিক করবেন।', finderCta: 'হোয়াটসঅ্যাপে জিজ্ঞেস করুন',
+      teamEye: 'আমাদের ডাক্তার', teamTitle: 'আপনার ডাক্তারকে জানুন', teamNote: 'ছুটির দিনে সময় বদলাতে পারে। আসার আগে রিসেপশনে নিশ্চিত করুন।', hoursLabel: 'সময়', askHours: 'সময় জানতে রিসেপশনে জিজ্ঞেস করুন',
+      revTitle: 'গুগলে ৫-এর মধ্যে ৪.৫ রেটিং', revCount: '৩১টি গুগল রিভিউ', revGo: 'সব রিভিউ দেখুন ↗', revSrc: 'গুগল রিভিউ', revTr: 'আরবি থেকে অনূদিত', whyEye: 'রোগীরা কেন আমাদের বেছে নেন', whyTitle: 'আপনার ভিজিটকে যা আলাদা করে',
+      why: [['আপনার ভাষা বোঝা হয়', 'আমাদের টিম বাংলা, আরবি ও ইংরেজি বলে।'], ['সব এক জায়গায়', 'ডাক্তার, ল্যাব, এক্স-রে ও আল্ট্রাসাউন্ড একই ভবনে।'], ['সকাল থেকে রাত পর্যন্ত', 'কাজের সাথে মিলিয়ে আসতে পারবেন।'], ['মহিলা ডাক্তার', 'জেনারেল মেডিসিন ও চর্মরোগে মহিলা ডাক্তার, এবং মহিলা ফিজিওথেরাপিস্ট।'], ['ভিজিটের পর ফলো-আপ', 'নির্দেশনা ও রিমাইন্ডার হোয়াটসঅ্যাপে পাবেন।']],
+      jEye: 'সহজ ধাপ', jTitle: 'প্রথম মেসেজ থেকে ফলো-আপ পর্যন্ত',
+      steps: [['হোয়াটসঅ্যাপে বুক করুন', 'বিভাগ ও সময় বেছে নিন।'], ['ক্লিনিকে আসুন', 'রিসেপশনে আপনার নাম বলুন।'], ['ডাক্তার দেখান', 'ডাক্তার পরবর্তী ধাপ বুঝিয়ে বলবেন।'], ['ফলাফল ও ফলো-আপ', 'ফলাফল প্রস্তুত হলে আমরা জানাব।']],
+      onlineCta: 'অনলাইনে বুক করুন', waShort: 'হোয়াটসঅ্যাপ', waAltTitle: 'হোয়াটসঅ্যাপে কথা বলতে চান?', waAltText: 'মেসেজ দিন, রিসেপশন সেখানেই সময় ঠিক করে দেবে।',
+      fTitle: 'বুকিং অনুরোধ', fName: 'আপনার নাম', fPhone: 'মোবাইল নম্বর', fDept: 'বিভাগ', fDeptPick: 'বিভাগ বেছে নিন', fNotSure: 'নিশ্চিত নই, রিসেপশন সাহায্য করবে', fDay: 'পছন্দের দিন', fTime: 'পছন্দের সময়', times: ['সকাল', 'বিকাল', 'সন্ধ্যা'], fNote: 'কিছু জানাতে চান?', optional: '(ঐচ্ছিক)', fSubmit: 'হোয়াটসঅ্যাপে বুকিং পাঠান', fPrivacy: 'আপনার অনুরোধ হোয়াটসঅ্যাপে ক্লিনিকের রিসেপশনে যায়। এই ওয়েবসাইট কোনো তথ্য রাখে না।', fErr: 'নাম, সঠিক মোবাইল নম্বর, বিভাগ, দিন ও সময় দিন।',
+      fDoneTitle: 'ধন্যবাদ, {n}! প্রায় হয়ে গেছে।', fDoneText: 'আপনার বুকিং মেসেজসহ হোয়াটসঅ্যাপ খুলেছে। শুধু Send চাপুন, রিসেপশন আপনার সময় নিশ্চিত করবে।', fReopen: 'হোয়াটসঅ্যাপ খোলেনি? আবার খুলুন', fAgain: 'আরেকটি বুকিং', waBook: 'আসসালামু আলাইকুম, আমি অ্যাপয়েন্টমেন্ট বুক করতে চাই।', lName: 'নাম', lPhone: 'মোবাইল', lDept: 'বিভাগ', lDay: 'দিন', lTime: 'সময়', lNote: 'নোট',
+      bookTitle: 'আজই অ্যাপয়েন্টমেন্ট নিন', bookIntro: 'ফর্মটি পূরণ করুন, আপনার অনুরোধসহ হোয়াটসঅ্যাপ খুলবে। রিসেপশন আপনার সময় নিশ্চিত করবে।',
+      vPhone: 'ফোন ও হোয়াটসঅ্যাপ', vPhoneNote: 'একই নম্বর', vGyn: 'গাইনি ক্লিনিক', vAddr: 'ঠিকানা', addr: 'সুলতানা রোড, জারির বুকস্টোরের পেছনে, আজহারি আবাসিক এলাকা, বীর ওসমান, মদিনা', mapCta: 'গুগল ম্যাপে খুলুন',
+      faqTitle: 'সাধারণ প্রশ্ন',
+      faq: [['অ্যাপয়েন্টমেন্ট কি লাগবে?', 'না, অ্যাপয়েন্টমেন্ট ছাড়াও আসতে পারেন। আগে হোয়াটসঅ্যাপে বুক করলে অপেক্ষা কম হয়।'], ['ইন্সুরেন্স চলে কি?', 'আপনার ইন্সুরেন্সের তথ্য হোয়াটসঅ্যাপে পাঠান, স্টাফ যাচাই করে জানাবেন।'], ['মহিলা ডাক্তার আছেন?', 'হ্যাঁ। জেনারেল মেডিসিন ও চর্মরোগে মহিলা ডাক্তার এবং একজন মহিলা ফিজিওথেরাপিস্ট আছেন।'], ['ফলাফল কীভাবে পাব?', 'ফলাফল হোয়াটসঅ্যাপে পাঠানো হয়, অথবা ক্লিনিকে এসে সরাসরি নিতে পারেন।'], ['বুকে ব্যথা বা শ্বাসকষ্ট হলে কী করব?', 'এটি জরুরি অবস্থা। এখনই ৯৯৭ নম্বরে কল করুন বা নিকটস্থ জরুরি বিভাগে যান।']],
+      fContact: 'যোগাযোগ', fFollow: 'আমাদের ফলো করুন', fLic: 'নিবন্ধন', fLicText: 'বাণিজ্যিক নিবন্ধন (CR) নম্বর: 7050332910',
+      altLab: 'ল্যাবে টেস্ট টিউব', altBp: 'রক্তচাপ মাপার যন্ত্র', altSteth: 'স্টেথোস্কোপ', altPatient: 'হাসিমুখ একজন রোগী'
+    },
+    ar: {
+      proto: 'نموذج أولي لمجمع أهرام النهضة الطبي. يؤكد المجمع الأوقات والتفاصيل.', back: 'Metanor',
+      popTitle: 'سيفتح هذا الزر واتساب', popText: 'في الموقع الفعلي، يفتح هذا الزر محادثة المجمع على واتساب مباشرة مع رسالة جاهزة للإرسال.', popClose: 'حسناً', waText: 'السلام عليكم، أرغب في حجز موعد.',
+      name: 'مجمع أهرام النهضة الطبي', nameAlt: 'Ahram Alnahda Medical Complex · المدينة المنورة', navServices: 'الخدمات', navFinder: 'أي طبيب أحتاج؟', navTeam: 'الأطباء', navFaq: 'الأسئلة الشائعة', bookNow: 'احجز موعدك',
+      heroName: 'مجمع أهرام النهضة الطبي · المدينة المنورة',
+      h1: 'رعاية طبية لكل العائلة، بلغتك وفي مكان واحد', lede: 'أطباء وتحاليل وأشعة وسونار في المدينة المنورة، مع حجز سهل عبر واتساب.',
+      waCta: 'احجز عبر واتساب', seeServices: 'تصفح الخدمات', waFloat: 'واتساب',
+      o1: 'بلغتك', o1s: 'العربية والبنغالية والإنجليزية', o2: 'أربعة عشر قسماً', o2s: 'تخصصات متعددة تحت سقف واحد', o3: 'مختبر وأشعة وسونار', o3s: 'كل الفحوصات داخل المجمع', offerNote: 'احجز عبر واتساب أو بالهاتف، أو تفضل بزيارتنا مباشرة.',
+      facts: [['ساعات العمل', 'يومياً من 8 صباحاً حتى منتصف الليل · الجمعة من 3 عصراً حتى 11 مساءً'], ['الموقع', 'الأزهري، حي بئر عثمان، المدينة المنورة', 'map'], ['اللغات', 'العربية والبنغالية والإنجليزية'], ['حالة طارئة؟', 'اتصل على 997 فوراً']],
+      introEye: 'مرحباً بك في مجمعنا', introTitle: 'كل ما تحتاجه عائلتك تحت سقف واحد', introText: 'من الكشف العام إلى التخصصات والتحاليل والأشعة، نوضح لك كل خطوة باللغة التي تفضلها.', introCta: 'تعرف على خدماتنا',
+      featEye: 'الأكثر طلباً', featTitle: 'خدمات يحتاجها المرضى كل يوم',
+      cards: [['general', 'stethoscope', 'الكشف العام', 'للبالغين والعائلة'], ['tests', 'lab', 'التحاليل المخبرية', 'داخل المجمع'], ['special', 'womens-health', 'صحة المرأة', 'النساء والولادة ومتابعة الحمل'], ['special', 'dermatology', 'الجلدية', 'علاج البشرة والعناية بها']],
+      svcEye: 'ماذا نقدم', svcTitle: 'جميع الخدمات في مكان واحد', svcIntro: 'اختر الفئة لتشاهد خدماتنا. للتفاصيل تواصل مع الاستقبال.',
+      finderEye: 'أي طبيب أحتاج؟', finderTitle: 'ما الذي تود مراجعة الطبيب بشأنه؟', factWho: 'القسم المقترح', finderNote: 'للإرشاد فقط وليس تشخيصاً. يحدد الطبيب الفحص والعلاج المناسبين.', finderCta: 'اسأل المجمع عبر واتساب',
+      teamEye: 'أطباؤنا', teamTitle: 'تعرف على طبيبك', teamNote: 'قد تتغير المواعيد في الإجازات الرسمية، يرجى التأكد من الاستقبال قبل الحضور.', hoursLabel: 'أوقات العمل', askHours: 'اسأل الاستقبال عن المواعيد',
+      revTitle: 'تقييم 4.5 من 5 على Google', revCount: '31 مراجعة على Google', revGo: 'عرض كل المراجعات ↗', revSrc: 'مراجعة Google', revTr: '', whyEye: 'لماذا يختارنا المرضى', whyTitle: 'ما يميز زيارتك لنا',
+      why: [['لغتك مفهومة', 'يتحدث فريقنا العربية والبنغالية والإنجليزية.'], ['كل شيء في مكان واحد', 'الطبيب والمختبر والأشعة والسونار دون تنقل.'], ['من الصباح حتى المساء', 'مواعيد تناسب عملك ودراستك.'], ['طبيبات للنساء', 'طبيبات في الطب العام والجلدية، وأخصائية علاج طبيعي.'], ['متابعة بعد الزيارة', 'تصلك التعليمات والتذكيرات عبر واتساب.']],
+      jEye: 'خطوات بسيطة', jTitle: 'زيارتك من أول رسالة حتى المتابعة',
+      steps: [['احجز عبر واتساب', 'اختر القسم والوقت المناسب.'], ['تفضل بزيارتنا', 'أخبر الاستقبال باسمك عند الوصول.'], ['قابل طبيبك', 'يشرح الطبيب حالتك والخطوات التالية.'], ['النتائج والمتابعة', 'نبلغك عند جاهزية النتائج.']],
+      onlineCta: 'احجز إلكترونياً', waShort: 'واتساب', waAltTitle: 'تفضل التواصل عبر واتساب؟', waAltText: 'راسلنا وسيحدد لك الاستقبال الموعد مباشرة.',
+      fTitle: 'طلب حجز', fName: 'الاسم', fPhone: 'رقم الجوال', fDept: 'القسم', fDeptPick: 'اختر القسم', fNotSure: 'لست متأكداً، سيساعدني الاستقبال', fDay: 'اليوم المفضل', fTime: 'الوقت المفضل', times: ['صباحاً', 'ظهراً', 'مساءً'], fNote: 'ملاحظات', optional: '(اختياري)', fSubmit: 'أرسل الحجز عبر واتساب', fPrivacy: 'يصل طلبك إلى استقبال المجمع عبر واتساب، ولا يحتفظ هذا الموقع بأي بيانات.', fErr: 'أدخل الاسم ورقم جوال صحيحاً، واختر القسم واليوم والوقت.',
+      fDoneTitle: 'شكراً {n}، بقيت خطوة واحدة.', fDoneText: 'فُتح واتساب ورسالة الحجز جاهزة. اضغط إرسال، وسيؤكد الاستقبال موعدك.', fReopen: 'لم يُفتح واتساب؟ افتحه مرة أخرى', fAgain: 'حجز آخر', waBook: 'السلام عليكم، أرغب في حجز موعد.', lName: 'الاسم', lPhone: 'الجوال', lDept: 'القسم', lDay: 'اليوم', lTime: 'الوقت', lNote: 'ملاحظات',
+      bookTitle: 'احجز موعدك اليوم', bookIntro: 'املأ النموذج ليفتح واتساب ورسالتك جاهزة، وسيؤكد الاستقبال موعدك.',
+      vPhone: 'الهاتف وواتساب', vPhoneNote: 'نفس الرقم', vGyn: 'عيادة النساء والولادة', vAddr: 'العنوان', addr: 'طريق سلطانة، خلف مكتبة جرير، الأزهري، حي بئر عثمان، المدينة المنورة', mapCta: 'افتح الموقع في خرائط Google',
+      faqTitle: 'الأسئلة الشائعة',
+      faq: [['هل أحتاج إلى موعد مسبق؟', 'لا، نستقبل المراجعين دون موعد. والحجز المسبق عبر واتساب يقلل وقت الانتظار.'], ['هل تقبلون التأمين؟', 'أرسل بيانات تأمينك عبر واتساب وسيتحقق موظفونا منها.'], ['هل توجد طبيبة؟', 'نعم، طبيبات في الطب العام والجلدية، وأخصائية علاج طبيعي.'], ['كيف أستلم نتائجي؟', 'نرسل النتائج عبر واتساب، أو يمكنك استلامها شخصياً من المجمع.'], ['ماذا أفعل عند ألم الصدر أو صعوبة التنفس؟', 'هذه حالة طارئة. اتصل على 997 أو توجه إلى أقرب قسم طوارئ فوراً.']],
+      fContact: 'التواصل', fFollow: 'تابعونا', fLic: 'السجل التجاري', fLicText: 'شركة أهرام النهضة · الرقم الوطني الموحد: 7050332910',
+      altLab: 'أنابيب تحاليل في مختبر', altBp: 'جهاز قياس الضغط', altSteth: 'سماعة طبية', altPatient: 'مريض مبتسم'
+    },
+    en: {
+      proto: 'Prototype for Ahram Alnahda Medical Complex. Hours and details to be confirmed by the clinic.', back: 'Metanor',
+      popTitle: 'This button opens WhatsApp', popText: 'On the live site, this opens the clinic’s WhatsApp chat on the patient’s phone, with a message ready to send.', popClose: 'Got it', waText: 'Assalamu alaikum, I would like to book a visit.',
+      name: 'Ahram Alnahda Medical Complex', nameAlt: 'مجمع أهرام النهضة الطبي · Madinah', navServices: 'Services', navFinder: 'Which doctor?', navTeam: 'Doctors', navFaq: 'FAQ', bookNow: 'Book a visit',
+      heroName: 'مجمع أهرام النهضة الطبي · Madinah',
+      h1: 'Care for the whole family, in your language and under one roof', lede: 'Doctors, lab tests, X-ray and ultrasound in Madinah, with easy booking on WhatsApp.',
+      waCta: 'Book on WhatsApp', seeServices: 'Browse services', waFloat: 'WhatsApp',
+      o1: 'In your language', o1s: 'Bengali, Arabic and English', o2: '14 departments', o2s: 'Specialists under one roof', o3: 'Lab, X-ray and ultrasound', o3s: 'All tests on site', offerNote: 'Book on WhatsApp or by phone, or just walk in.',
+      facts: [['Hours', 'Daily 8am – midnight · Friday 3pm – 11pm'], ['Location', 'Al-Azhari, Bir Uthman, Madinah', 'map'], ['Languages', 'Bengali, Arabic and English'], ['An emergency?', 'Call 997 immediately']],
+      introEye: 'Welcome to Ahram Alnahda', introTitle: 'Everything your family needs under one roof', introText: 'From a general check-up to specialists, lab tests and X-rays, we explain each step in the language you prefer.', introCta: 'See our services',
+      featEye: 'Most requested', featTitle: 'The services patients need every day',
+      cards: [['general', 'stethoscope', 'General medicine', 'For adults and families'], ['tests', 'lab', 'Lab tests', 'Done on site'], ['special', 'womens-health', 'Women’s health', 'Gynecology and pregnancy care'], ['special', 'dermatology', 'Dermatology', 'Skin treatment and care']],
+      svcEye: 'What we offer', svcTitle: 'All your services in one place', svcIntro: 'Choose a category to see our services. Reception can help with any details.',
+      finderEye: 'Which doctor do I need?', finderTitle: 'What would you like to see a doctor about?', factWho: 'Suggested department', finderNote: 'For guidance only, not a diagnosis. Your doctor decides the right tests and treatment.', finderCta: 'Ask the clinic on WhatsApp',
+      teamEye: 'Our doctors', teamTitle: 'Meet your doctor', teamNote: 'Hours can change on public holidays. Please check with reception before you come.', hoursLabel: 'Hours', askHours: 'Ask reception for hours',
+      revTitle: 'Rated 4.5 out of 5 on Google', revCount: '31 Google reviews', revGo: 'See all reviews ↗', revSrc: 'Google review', revTr: 'Translated from Arabic', whyEye: 'Why patients choose us', whyTitle: 'What sets your visit apart',
+      why: [['Your language is understood', 'Our team speaks Bengali, Arabic and English.'], ['Everything in one place', 'Doctor, lab, X-ray and ultrasound without going elsewhere.'], ['Morning to night', 'Visits that fit around work.'], ['Female doctors', 'Female doctors in general medicine and dermatology, and a female physiotherapist.'], ['Follow-up after your visit', 'Instructions and reminders arrive on WhatsApp.']],
+      jEye: 'Simple steps', jTitle: 'Your visit, from first message to follow-up',
+      steps: [['Book on WhatsApp', 'Choose your department and time.'], ['Visit the clinic', 'Give your name at reception.'], ['See your doctor', 'Your doctor explains the next steps.'], ['Results and follow-up', 'We tell you when results are ready.']],
+      onlineCta: 'Book online', waShort: 'WhatsApp', waAltTitle: 'Prefer to chat on WhatsApp?', waAltText: 'Send us a message and reception will set a time with you there.',
+      fTitle: 'Booking request', fName: 'Your name', fPhone: 'Mobile number', fDept: 'Department', fDeptPick: 'Choose a department', fNotSure: 'Not sure, reception will help', fDay: 'Preferred day', fTime: 'Preferred time', times: ['Morning', 'Afternoon', 'Evening'], fNote: 'Anything we should know?', optional: '(optional)', fSubmit: 'Send booking on WhatsApp', fPrivacy: 'Your request goes to the clinic’s reception on WhatsApp. This website keeps no data.', fErr: 'Enter your name and a valid mobile number, and choose a department, day and time.',
+      fDoneTitle: 'Thank you, {n}. One last step.', fDoneText: 'WhatsApp has opened with your booking message. Press Send and reception will confirm your time.', fReopen: 'WhatsApp didn’t open? Open it again', fAgain: 'Make another booking', waBook: 'Assalamu alaikum, I would like to book a visit.', lName: 'Name', lPhone: 'Mobile', lDept: 'Department', lDay: 'Day', lTime: 'Time', lNote: 'Note',
+      bookTitle: 'Book your visit today', bookIntro: 'Fill in the form and WhatsApp opens with your request ready to send. Reception will confirm your time.',
+      vPhone: 'Phone and WhatsApp', vPhoneNote: 'same number', vGyn: 'Gynecology clinic', vAddr: 'Address', addr: 'Sultanah Road, behind Jarir Bookstore, Al-Azhari residential area, Bir Uthman, Madinah', mapCta: 'Open in Google Maps',
+      faqTitle: 'Frequently asked questions',
+      faq: [['Do I need an appointment?', 'No, walk-ins are welcome. Booking ahead on WhatsApp shortens your wait.'], ['Do you accept insurance?', 'Send us your insurance details on WhatsApp and our staff will check them.'], ['Is there a female doctor?', 'Yes. We have female doctors in general medicine and dermatology, and a female physiotherapist.'], ['How do I get my results?', 'We send your results on WhatsApp, or you can collect them in person at the clinic.'], ['What should I do for chest pain or trouble breathing?', 'This is an emergency. Call 997 or go to the nearest emergency department immediately.']],
+      fContact: 'Contact', fFollow: 'Follow us', fLic: 'Registration', fLicText: 'Commercial Registration (CR) No. 7050332910',
+      altLab: 'Test tubes in a laboratory', altBp: 'A blood pressure monitor', altSteth: 'A stethoscope', altPatient: 'A smiling patient'
+    }
+  };
+
+  const CATEGORIES = [
+    { id: 'general', bn: 'সাধারণ চিকিৎসা', ar: 'الرعاية العامة', en: 'General care', items: [
+      { bn: ['জেনারেল মেডিসিন', 'সাধারণ উপসর্গ ও ফলো-আপের জন্য।'], ar: ['الطب العام', 'للأعراض الشائعة والمتابعة.'], en: ['General medicine', 'For common symptoms and follow-up.'] },
+      { bn: ['শিশু চিকিৎসা', 'শিশুদের চেকআপ ও চিকিৎসা।'], ar: ['طب الأطفال', 'كشف ومتابعة للأطفال.'], en: ['Pediatrics', 'Check-ups and care for children.'] },
+      { bn: ['জরুরি সেবা', 'জরুরি চিকিৎসা ক্লিনিকেই। জীবনঝুঁকি হলে ৯৯৭।'], ar: ['الطوارئ', 'رعاية عاجلة داخل المجمع. للحالات الخطرة 997.'], en: ['Emergency care', 'Urgent care at the clinic. If life is at risk, call 997.'] },
+      { bn: ['ফিজিওথেরাপি', 'ব্যথা ও আঘাতের পর পুনর্বাসন।'], ar: ['العلاج الطبيعي', 'إعادة التأهيل بعد الإصابات والآلام.'], en: ['Physiotherapy', 'Rehab after pain and injury.'] }] },
+    { id: 'special', bn: 'বিশেষজ্ঞ', ar: 'التخصصات', en: 'Specialists', items: [
+      { bn: ['গাইনি ও প্রসূতি', 'মহিলাদের স্বাস্থ্য ও গর্ভাবস্থার যত্ন।'], ar: ['النساء والولادة', 'صحة المرأة ومتابعة الحمل.'], en: ['Obstetrics & gynecology', 'Women’s health and pregnancy care.'] },
+      { bn: ['চর্মরোগ', 'ত্বকের সাধারণ সমস্যা ও যত্ন।'], ar: ['الجلدية', 'مشكلات الجلد الشائعة والعناية بالبشرة.'], en: ['Dermatology', 'Common skin problems and skin care.'] },
+      { bn: ['দাঁতের চিকিৎসা', 'দাঁতের চেকআপ ও চিকিৎসা।'], ar: ['الأسنان', 'فحص وعلاج الأسنان.'], en: ['Dentistry', 'Dental check-ups and treatment.'] },
+      { bn: ['হৃদরোগ', 'হৃদযন্ত্র ও রক্তচাপ মূল্যায়ন।'], ar: ['القلب', 'تقييم القلب والضغط.'], en: ['Cardiology', 'Heart and blood pressure review.'] },
+      { bn: ['অর্থোপেডিক্স', 'জয়েন্ট ও পিঠের সমস্যা।'], ar: ['العظام', 'آلام المفاصل والظهر.'], en: ['Orthopedics', 'Joint and back problems.'] },
+      { bn: ['চক্ষু', 'চোখের পরীক্ষা ও চিকিৎসা।'], ar: ['العيون', 'فحص وعلاج العيون.'], en: ['Ophthalmology', 'Eye checks and treatment.'] },
+      { bn: ['নাক-কান-গলা', 'পরীক্ষা ও চিকিৎসা।'], ar: ['الأنف والأذن والحنجرة', 'كشف وعلاج.'], en: ['ENT', 'Ear, nose and throat care.'] }] },
+    { id: 'tests', bn: 'টেস্ট ও ইমেজিং', ar: 'التحاليل والأشعة', en: 'Tests and imaging', items: [
+      { bn: ['ল্যাব টেস্ট', 'রক্ত, প্রস্রাব ও অন্যান্য টেস্ট ক্লিনিকেই।'], ar: ['التحاليل المخبرية', 'تحاليل الدم والبول وغيرها داخل المجمع.'], en: ['Lab tests', 'Blood, urine and other tests on site.'] },
+      { bn: ['এক্স-রে', 'অংশ অনুযায়ী।'], ar: ['الأشعة السينية', 'حسب المنطقة المطلوبة.'], en: ['X-ray', 'Depends on the area.'] },
+      { bn: ['আল্ট্রাসাউন্ড', 'পরীক্ষার ধরন অনুযায়ী।'], ar: ['الموجات فوق الصوتية', 'حسب نوع الفحص.'], en: ['Ultrasound', 'Depends on the scan.'] }] }
+  ];
+
+  // Doctors and specialists. Names stay in English where no Arabic spelling was provided.
+  const DOCTORS = [
+    { img: 'abdulkarim', name: { en: 'Dr. Mohammed Abdul Karim', ar: 'د. محمد عبدالكريم', bn: 'ডা. মোহাম্মদ আব্দুল করিম' },
+      role: { en: 'General Practitioner', ar: 'طبيب عام', bn: 'জেনারেল প্র্যাকটিশনার' },
+      hours: { en: 'Daily 8am – 4pm · Friday off', ar: 'يومياً من 8 صباحاً حتى 4 عصراً · الجمعة إجازة', bn: 'প্রতিদিন সকাল ৮টা–বিকাল ৪টা · শুক্রবার বন্ধ' } },
+    { img: 'halima', name: { en: 'Dr. Halima Akter', ar: 'د. حليمة أختر', bn: 'ডা. হালিমা আক্তার' },
+      role: { en: 'General Practitioner', ar: 'طبيبة عامة', bn: 'জেনারেল প্র্যাকটিশনার' },
+      hours: { en: 'Daily 9am – 12pm and 5pm – 10pm · Sunday 4pm – 12am · Saturday off', ar: 'يومياً من 9 صباحاً حتى 12 ظهراً ومن 5 حتى 10 مساءً · الأحد من 4 عصراً حتى 12 ليلاً · السبت إجازة', bn: 'প্রতিদিন সকাল ৯টা–দুপুর ১২টা ও বিকাল ৫টা–রাত ১০টা · রবিবার বিকাল ৪টা–রাত ১২টা · শনিবার বন্ধ' } },
+    { img: 'sayeed', name: { en: 'Dr. Sayeed Hamdi', ar: 'د. سعيد حمدي', bn: 'ডা. সাঈদ হামদি' },
+      role: { en: 'General Practitioner', ar: 'طبيب عام', bn: 'জেনারেল প্র্যাকটিশনার' },
+      hours: { en: 'Daily 2pm – 10pm · Friday off', ar: 'يومياً من 2 ظهراً حتى 10 مساءً · الجمعة إجازة', bn: 'প্রতিদিন দুপুর ২টা–রাত ১০টা · শুক্রবার বন্ধ' } },
+    { img: 'mujibul', name: { en: 'Dr. Mujibul Akter Khan', ar: 'د. مجيب أختر خان', bn: 'ডা. মুজিবুল আক্তার খান' },
+      role: { en: 'Medicine and Emergency', ar: 'الباطنية والطوارئ', bn: 'মেডিসিন ও জরুরি বিভাগ' },
+      hours: { en: 'Daily 4pm – 12am · Sunday off', ar: 'يومياً من 4 عصراً حتى 12 ليلاً · الأحد إجازة', bn: 'প্রতিদিন বিকাল ৪টা–রাত ১২টা · রবিবার বন্ধ' } },
+    { img: 'wasfi', name: { en: 'Dr. Wasfi Muhammad', ar: 'د. وصفي محمد', bn: 'ডা. ওয়াসফি মুহাম্মাদ' },
+      role: { en: 'Dentist', ar: 'طبيب أسنان', bn: 'দন্ত চিকিৎসক' },
+      hours: { en: 'Daily 2pm – 10pm · Friday off', ar: 'يومياً من 2 ظهراً حتى 10 مساءً · الجمعة إجازة', bn: 'প্রতিদিন দুপুর ২টা–রাত ১০টা · শুক্রবার বন্ধ' } },
+    { img: 'faiq', name: { en: 'Dr. Faiq Al Fatal', ar: 'د. فائق الفتال', bn: 'ডা. ফায়েক আল ফাতাল' },
+      role: { en: 'Dentist', ar: 'طبيب أسنان', bn: 'দন্ত চিকিৎসক' },
+      hours: { en: 'Daily 2pm – 10pm · Friday off', ar: 'يومياً من 2 ظهراً حتى 10 مساءً · الجمعة إجازة', bn: 'প্রতিদিন দুপুর ২টা–রাত ১০টা · শুক্রবার বন্ধ' } },
+    { img: 'abdulmajeed', name: { en: 'PT. Abdul Majeed', ar: 'أ. عبدالمجيد عبدالنور', bn: 'পিটি. আব্দুল মজিদ' },
+      role: { en: 'Physiotherapy Specialist', ar: 'أخصائي علاج طبيعي', bn: 'ফিজিওথেরাপি বিশেষজ্ঞ' },
+      hours: { en: 'Daily 2pm – 6pm · Friday off', ar: 'يومياً من 2 ظهراً حتى 6 مساءً · الجمعة إجازة', bn: 'প্রতিদিন দুপুর ২টা–সন্ধ্যা ৬টা · শুক্রবার বন্ধ' } },
+    { img: 'razan', name: { en: 'PT. Razan Ali Sindi', ar: 'أ. رزان علي سندي', bn: 'পিটি. রাজান আলী সিন্দি' },
+      role: { en: 'Physiotherapy Specialist', ar: 'أخصائية علاج طبيعي', bn: 'ফিজিওথেরাপি বিশেষজ্ঞ' },
+      hours: { en: 'Daily 6pm – 10pm · Friday off', ar: 'يومياً من 6 حتى 10 مساءً · الجمعة إجازة', bn: 'প্রতিদিন সন্ধ্যা ৬টা–রাত ১০টা · শুক্রবার বন্ধ' } },
+    { img: 'hala', name: { en: 'Dr. Hala Kishk', ar: 'د. هالة كشك', bn: 'ডা. হালা কিশক' },
+      role: { en: 'Dermatology and cosmetic care', ar: 'الجلدية والتجميل', bn: 'চর্মরোগ ও কসমেটিক' } }
+  ];
+
+  // Real Google reviews (Google Maps listing, Dec 2026). Arabic originals, with English and Bengali translations.
+  const REVIEWS = [
+    { name: { en: 'Bilal Raja', ar: 'Bilal Raja', bn: 'Bilal Raja' }, stars: 5,
+      text: { ar: 'زرت عيادتكم وأنا قادم من سويسرا لأداء العمرة، وكانت تجربتي معكم ممتازة جداً، والحمد لله لم أشعر بأي ألم أثناء العلاج. الطبيب ممتاز ومحترف، والاستقبال رائع، وجميع الموظفين متعاونون.',
+        en: 'I visited your clinic while I was here from Switzerland for Umrah, and my experience was excellent. Thank God, I felt no pain at all during the treatment. The doctor is excellent and professional, reception is wonderful, and all the staff are helpful.',
+        bn: 'সুইজারল্যান্ড থেকে উমরাহ করতে এসে আপনাদের ক্লিনিকে গিয়েছিলাম, অভিজ্ঞতা ছিল খুবই চমৎকার। আলহামদুলিল্লাহ, চিকিৎসার সময় একটুও ব্যথা পাইনি। ডাক্তার চমৎকার ও পেশাদার, রিসেপশন দারুণ, আর সব কর্মী খুবই সহযোগিতাপূর্ণ।' } },
+    { name: { en: 'Nawal Elwan', ar: 'Nawal Elwan', bn: 'Nawal Elwan' }, stars: 5,
+      text: { ar: 'ماشاء الله المجمع نظيف وجميل والناس تعاملهم راقي.',
+        en: 'Masha’Allah, the complex is clean and beautiful, and the staff treat you with real courtesy.',
+        bn: 'মাশাআল্লাহ, কমপ্লেক্সটি পরিষ্কার ও সুন্দর, আর সবার ব্যবহার খুবই ভদ্র ও আন্তরিক।' } },
+    { name: { en: 'Anwar Al-Shaeri', ar: 'انور الشاعري', bn: 'Anwar Al-Shaeri' }, stars: 5,
+      text: { ar: 'دكتور الأسنان وصفي أفضل طبيب أسنان، خبرة وأخلاق عالية، مكسب للمجمع.',
+        en: 'Dr. Wasfi is the best dentist, with real experience and excellent manners. A true asset to the complex.',
+        bn: 'দাঁতের ডাক্তার ওয়াসফি সেরা দন্ত চিকিৎসক, অভিজ্ঞ এবং অত্যন্ত ভদ্র। কমপ্লেক্সের জন্য সত্যিই এক সম্পদ।' } }
+  ];
+
+  const CONCERNS = [
+    { id: 'fever', bn: { c: 'জ্বর বা কাশি', t: 'জেনারেল মেডিসিন দিয়ে শুরু করুন', d: 'দেখার পর ডাক্তার ঠিক করবেন টেস্ট লাগবে কি না।', v: 'জেনারেল মেডিসিন' }, ar: { c: 'حرارة أو سعال', t: 'ابدأ بكشف الطب العام', d: 'يحدد الطبيب بعد الكشف إن كنت تحتاج إلى تحاليل.', v: 'الطب العام' }, en: { c: 'Fever or cough', t: 'Start with general medicine', d: 'After seeing you, the doctor decides whether you need any tests.', v: 'General medicine' } },
+    { id: 'child', bn: { c: 'আমার শিশু অসুস্থ', t: 'শিশু বিশেষজ্ঞ দেখানো ভালো', d: 'শিশুর শ্বাসকষ্ট হলে বা সাড়া না দিলে এখনই ৯৯৭ নম্বরে কল করুন।', v: 'শিশু চিকিৎসা' }, ar: { c: 'طفلي مريض', t: 'طبيب الأطفال هو الخيار المناسب', d: 'إذا كان الطفل يجد صعوبة في التنفس أو لا يستجيب، اتصل على 997 فوراً.', v: 'طب الأطفال' }, en: { c: 'My child is unwell', t: 'A pediatrician is the right start', d: 'If your child struggles to breathe or is not responding, call 997 immediately.', v: 'Pediatrics' } },
+    { id: 'women', bn: { c: 'গর্ভাবস্থা বা মহিলাদের স্বাস্থ্য', t: 'গাইনি বিভাগ', d: 'ডাক্তার পরীক্ষা করে প্রয়োজনে আল্ট্রাসাউন্ড করবেন।', v: 'গাইনি ও প্রসূতি' }, ar: { c: 'الحمل أو صحة المرأة', t: 'قسم النساء والولادة', d: 'يفحصك الطبيب ويجري السونار عند الحاجة.', v: 'النساء والولادة' }, en: { c: 'Pregnancy or women’s health', t: 'Gynecology', d: 'The doctor examines you and arranges an ultrasound if needed.', v: 'Obstetrics & gynecology' } },
+    { id: 'skin', bn: { c: 'ত্বকের সমস্যা', t: 'চর্মরোগ বিভাগ উপযুক্ত হতে পারে', d: 'ডাক্তার পরীক্ষা করে পরবর্তী ধাপ বুঝিয়ে বলবেন।', v: 'চর্মরোগ' }, ar: { c: 'مشكلة جلدية', t: 'قد يناسبك قسم الجلدية', d: 'يفحص الطبيب المشكلة ويوضح الخطوات التالية.', v: 'الجلدية' }, en: { c: 'Skin problem', t: 'Dermatology may suit you', d: 'The doctor examines the problem and explains the next steps.', v: 'Dermatology' } },
+    { id: 'teeth', bn: { c: 'দাঁতে ব্যথা', t: 'দাঁতের বিভাগ', d: 'ডেন্টিস্ট পরীক্ষা করে চিকিৎসা বুঝিয়ে বলবেন।', v: 'দাঁতের চিকিৎসা' }, ar: { c: 'ألم في الأسنان', t: 'قسم الأسنان', d: 'يفحصك طبيب الأسنان ويوضح العلاج المناسب.', v: 'الأسنان' }, en: { c: 'Toothache', t: 'Dental department', d: 'The dentist examines you and explains the treatment.', v: 'Dentistry' } },
+    { id: 'joint', bn: { c: 'জয়েন্ট বা পিঠে ব্যথা', t: 'অর্থোপেডিক্স উপযুক্ত হতে পারে', d: 'এক্স-রে বা ফিজিওথেরাপি লাগবে কি না ডাক্তার জানাবেন।', v: 'অর্থোপেডিক্স' }, ar: { c: 'ألم المفاصل أو الظهر', t: 'قد يناسبك قسم العظام', d: 'يوضح الطبيب إن كنت تحتاج إلى أشعة أو علاج طبيعي.', v: 'العظام' }, en: { c: 'Joint or back pain', t: 'Orthopedics may suit you', d: 'Your doctor explains whether you need an X-ray or physiotherapy.', v: 'Orthopedics' } }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  let lang = document.documentElement.lang;
+  let concern = 'fever', cat = 'general';
+
+  function renderCat() {
+    const c = CATEGORIES.find(x => x.id === cat);
+    $('svcPanel').replaceChildren(...c.items.map(s => {
+      const r = make('div', 'svc-row');
+      r.append(make('h3', '', s[lang][0]), make('p', '', s[lang][1]));
+      return r;
+    }));
+    document.querySelectorAll('#svcTabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.c === cat)));
+  }
+  function renderConcern() {
+    const c = CONCERNS.find(x => x.id === concern), copy = c[lang];
+    $('rTitle').textContent = copy.t; $('rText').textContent = copy.d;
+    $('rWho').textContent = copy.v;
+    document.querySelectorAll('#concerns button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === concern)));
+  }
+
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t[el.dataset.alt]; });
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('.wa-link').forEach(a => {
+      if (WHATSAPP_NUMBER) { a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.waText)}`; a.target = '_blank'; a.rel = 'noopener'; }
+      else a.onclick = e => { e.preventDefault(); pop(T[lang].popTitle, T[lang].popText); };
+    });
+
+    $('facts').replaceChildren(...t.facts.map(([k, v, m]) => { const d = make('div', 'fact'); let val = make('p', '', v); if (m) { const a = make('a', 'fact-map', v); a.href = MAPS_URL; a.target = '_blank'; a.rel = 'noopener'; val = make('p'); val.append(a); } d.append(make('span', '', k), val); return d; }));
+    $('cards').replaceChildren(...t.cards.map(([c, img, name, sub, tag]) => {
+      const b = make('button', 'card'); b.type = 'button';
+      if (img && img !== 'rose') { const i = make('img'); i.src = `assets/photos/${img}.jpg`; i.alt = ''; i.loading = 'lazy'; b.append(i); }
+      else b.className = 'card plain' + (img === 'rose' ? ' rose' : '');
+      const s = make('span'); if (tag) s.append(make('em', '', tag)); s.append(make('b', '', name), make('small', '', sub));
+      b.append(s);
+      b.onclick = () => { cat = c; renderCat(); $('services').scrollIntoView(); };
+      return b;
+    }));
+    $('svcTabs').replaceChildren(...CATEGORIES.map(c => {
+      const b = make('button', '', c[lang]); b.type = 'button'; b.dataset.c = c.id; b.setAttribute('role', 'tab');
+      b.onclick = () => { cat = c.id; renderCat(); };
+      return b;
+    }));
+    renderCat();
+    $('concerns').replaceChildren(...CONCERNS.map(c => {
+      const b = make('button', '', c[lang].c); b.type = 'button'; b.dataset.c = c.id;
+      b.onclick = () => { concern = c.id; renderConcern(); };
+      return b;
+    }));
+    renderConcern();
+    $('doctors').replaceChildren(...DOCTORS.map(doc => {
+      const d = make('article', 'doc');
+      let f;
+      if (doc.img) { f = make('img', 'doc-photo'); f.src = `assets/doctors/${doc.img}.jpg`; f.alt = doc.name[lang]; f.loading = 'lazy'; }
+      else { f = make('div', 'doc-face'); f.append(make('b', '', doc.ini[lang])); }
+      const c = make('div', 'doc-copy');
+      const h = make('h3'); const nm = make('span', '', doc.name[lang]); if (/^[A-Z]/.test(doc.name[lang])) nm.dir = 'ltr'; h.append(nm);
+      const hrs = make('div', 'doc-hours'); hrs.append(make('span', '', t.hoursLabel), make('p', '', doc.hours ? doc.hours[lang] : t.askHours));
+      c.append(h, make('p', 'role', doc.role[lang]), hrs);
+      d.append(f, c);
+      return d;
+    }));
+    const head = make('a', 'rev-head'); head.href = MAPS_URL; head.target = '_blank'; head.rel = 'noopener';
+    const meta = make('span', 'meta'); meta.append(make('span', 'stars', '★★★★½'), make('b', '', t.revTitle), make('small', '', t.revCount));
+    head.append(make('span', 'score', '4.5'), meta, make('span', 'go', t.revGo));
+    $('reviews').replaceChildren(head, ...REVIEWS.map(r => {
+      const f = make('figure', 'rev');
+      const cap = make('figcaption');
+      const src = make('span', 'src'); src.append(document.createTextNode(t.revSrc + (t.revTr ? ' · ' + t.revTr : '')));
+      cap.append(make('b', '', r.name[lang]), src);
+      f.append(make('span', 'stars', '★'.repeat(r.stars)), make('blockquote', '', r.text[lang]), cap);
+      return f;
+    }));
+    $('whyList').replaceChildren(...t.why.map(([q, a], i) => {
+      const d = make('details'); d.name = 'why'; if (i === 0) d.open = true;
+      d.append(make('summary', '', q), make('p', '', a));
+      return d;
+    }));
+    $('steps').replaceChildren(...t.steps.map(([k, v]) => { const li = make('li'); li.append(make('h3', '', k), make('p', '', v)); return li; }));
+    renderForm();
+    $('faqList').replaceChildren(...t.faq.map(([q, a]) => { const d = make('details'); d.append(make('summary', '', q), make('p', '', a)); return d; }));
+  }
+
+
+  // Booking form. Submitting opens WhatsApp with the booking details ready to send to reception.
+  const LOC = { bn: 'bn-BD', ar: 'ar-u-ca-gregory-nu-latn', en: 'en-GB' };
+  const form = $('bookForm');
+  let formDone = null;
+  function renderForm() {
+    const t = T[lang];
+    const keep = { dept: $('fDept').value, day: $('fDay').value, time: $('fTime').value };
+    const opt = (v, txt) => { const o = make('option', '', txt); o.value = v; return o; };
+    const pick = opt('', t.fDeptPick); pick.disabled = true;
+    $('fDept').replaceChildren(pick, ...CATEGORIES.flatMap(c => c.items.map((it, i) => opt(c.id + i, it[lang][0]))), opt('unsure', t.fNotSure));
+    const today = new Date();
+    $('fDay').replaceChildren(...Array.from({ length: 7 }, (_, k) => { const d = new Date(today); d.setDate(d.getDate() + k + 1); return opt(d.toDateString(), d.toLocaleDateString(LOC[lang], { weekday: 'long', day: 'numeric', month: 'short' })); }));
+    $('fTime').replaceChildren(...t.times.map((x, i) => opt(String(i), x)));
+    $('fDept').value = keep.dept || ''; if (keep.day) $('fDay').value = keep.day; if (keep.time) $('fTime').value = keep.time;
+    if (formDone) showDone(formDone);
+  }
+  let lastWa = '';
+  function bookingUrl() {
+    const t = T[lang], sel = id => { const e = $(id); return e.options[e.selectedIndex]?.text || ''; };
+    const lines = [t.waBook, '', `${t.lName}: ${$('fName').value.trim()}`, `${t.lPhone}: ${$('fPhone').value.trim()}`, `${t.lDept}: ${sel('fDept')}`, `${t.lDay}: ${sel('fDay')}`, `${t.lTime}: ${sel('fTime')}`];
+    const note = $('fNoteIn').value.trim(); if (note) lines.push(`${t.lNote}: ${note}`);
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+  function showDone(name) {
+    const t = T[lang];
+    form.querySelectorAll('.field, button[type=submit], .form-note, .err').forEach(e => e.hidden = true);
+    form.querySelector('.done')?.remove();
+    const d = make('div', 'done');
+    const again = make('button', 'btn btn-green', t.fAgain); again.type = 'button';
+    again.onclick = () => { formDone = null; form.reset(); d.remove(); form.querySelectorAll('.field, button[type=submit], .form-note').forEach(e => e.hidden = false); renderForm(); $('fName').focus(); };
+    const reopen = make('a', 'btn btn-wa', t.fReopen); reopen.href = lastWa; reopen.target = '_blank'; reopen.rel = 'noopener';
+    d.append(make('b', '', t.fDoneTitle.replace('{n}', name)), make('p', '', t.fDoneText), reopen, again);
+    form.append(d);
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.querySelector('.err')?.remove();
+    if (!form.checkValidity()) {
+      const er = make('p', 'form-note err', T[lang].fErr); er.style.color = '#b3261e'; er.setAttribute('role', 'alert');
+      form.querySelector('button[type=submit]').before(er);
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+    formDone = $('fName').value.trim();
+    lastWa = bookingUrl();
+    const w = window.open(lastWa, '_blank', 'noopener');
+    showDone(formDone);
+  });
+
+  const setLang = l => { lang = l; try { localStorage.setItem('ahramSiteLang', lang); } catch (e) {} render(); };
+  document.querySelectorAll('.langs button').forEach(b => { b.onclick = () => setLang(b.dataset.lang); });
+  const pick = $('langPick');
+  pick.querySelectorAll('[data-pick]').forEach(b => {
+    b.classList.toggle('is-current', b.dataset.pick === lang);
+    b.onclick = () => { setLang(b.dataset.pick); pick.close(); };
+  });
+  pick.addEventListener('cancel', () => setLang(lang));
+  let saved = false; try { saved = !!localStorage.getItem('ahramSiteLang'); } catch (e) {}
+  const fixed = /[?&]lang=(en|ar|bn)\b/.test(location.search);
+  if (((!saved && !fixed) || /[?&]choose\b/.test(location.search)) && typeof pick.showModal === 'function') pick.showModal();
+  const pop = (title, text) => { $('popTitle').textContent = title; $('waPop').querySelector('p').textContent = text; $('waPop').showModal(); };
+  $('popClose').onclick = () => $('waPop').close();
+  $('waPop').addEventListener('click', e => { if (e.target === $('waPop')) $('waPop').close(); });
+  render();
+})();
+</script>
+</body>
+</html>
