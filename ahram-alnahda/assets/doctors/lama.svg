@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Female doctor in hijab">
+  <rect width="600" height="750" fill="#eef5ef"/>
+  <circle cx="300" cy="330" r="240" fill="#dbe9df"/>
+  <!-- white coat -->
+  <path d="M30 750 C40 650 110 585 210 560 L390 560 C490 585 560 650 570 750 Z" fill="#ffffff"/>
+  <!-- scrubs showing in the coat opening -->
+  <path d="M250 600 L300 750 L350 600 Z" fill="#2b7a62"/>
+  <!-- hijab, draping over the shoulders -->
+  <path d="M300 138 C394 138 442 214 440 300 C439 362 446 418 466 470 C484 516 498 548 506 588 C452 612 380 626 300 628 C220 626 148 612 94 588 C102 548 116 516 134 470 C154 418 161 362 160 300 C158 214 206 138 300 138 Z" fill="#17604a"/>
+  <!-- face framed by the hijab -->
+  <ellipse cx="300" cy="306" rx="76" ry="96" fill="#2b7a62"/>
+  <!-- stethoscope -->
+  <path d="M208 620 C204 672 228 708 268 714 C298 718 326 712 348 696" fill="none" stroke="#d8b468" stroke-width="9" stroke-linecap="round"/>
+  <path d="M392 620 C396 652 384 680 364 694" fill="none" stroke="#d8b468" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="356" cy="702" r="17" fill="#d8b468"/>
+  <circle cx="356" cy="702" r="7" fill="#b48a3a"/>
+</svg>
