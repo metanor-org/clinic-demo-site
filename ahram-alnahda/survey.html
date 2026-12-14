@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visitor Satisfaction and Complaints Survey · Ahram Alnahda Medical Complex</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<script>
+  (function(){var l='en';try{var q=(location.search.match(/[?&]lang=(en|ar|bn)\b/)||[])[1];var s=q||localStorage.getItem('ahramSiteLang');if(s==='en'||s==='bn'||s==='ar')l=s;}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #0e3d2e; --ink-deep: #0a2a20; --green: #17604a; --green-soft: #dbe9df; --green-pale: #eef5ef;
+    --ground: #fbf5e4; --white: #ffffff; --line: #e7dcbd; --muted: #586a5f; --gold: #e3c47e; --gold-mid: #d8b468; --gold-deep: #b48a3a;
+    --bad: #a3402e;
+    --display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  html[lang="ar"] { --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  html[lang="bn"] { --display: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; --body: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.6; }
+  a { color: var(--green); }
+  .wrap { width: min(760px, 100% - 32px); margin-inline: auto; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(251,245,228,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-deep); font-family: var(--display); font-weight: 600; line-height: 1.2; }
+  .brand img { width: 40px; height: 40px; }
+  .langs { display: flex; gap: 4px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .langs button { border: 0; background: none; border-radius: 7px; padding: 6px 10px; font: inherit; font-size: .88rem; color: var(--ink); cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  main { padding-block: 30px 60px; }
+  .intro { background: var(--ink); color: #fff; border-radius: 20px; padding: 26px 26px 22px; margin-bottom: 20px; }
+  .intro h1 { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; margin: 0 0 10px; }
+  .intro p { margin: 0; color: rgba(255,255,255,.86); }
+  .intro small { display: block; margin-top: 12px; color: var(--gold); font-size: .86rem; }
+  fieldset, .q { border: 1px solid var(--line); background: var(--white); border-radius: 16px; padding: 18px 20px 20px; margin: 0 0 14px; min-width: 0; }
+  fieldset.missing, .q.missing { border-color: var(--bad); box-shadow: 0 0 0 2px rgba(163,64,46,.15); }
+  legend, .q > label { float: left; width: 100%; padding: 0; margin-bottom: 12px; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--ink-deep); line-height: 1.4; }
+  html[dir="rtl"] legend { float: right; }
+  legend + * { clear: both; }
+  .num { color: var(--gold-deep); margin-inline-end: 6px; }
+  .req { color: var(--bad); margin-inline-start: 2px; }
+  .hint { display: block; font-family: var(--body); font-weight: 400; font-size: .86rem; color: var(--muted); margin-top: 2px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground); cursor: pointer; font-size: .95rem; transition: background .15s, border-color .15s; }
+  .opts label:hover { border-color: var(--gold-mid); }
+  .opts input { accent-color: var(--green); width: 18px; height: 18px; margin: 0; flex: none; }
+  .opts label:has(input:checked) { background: var(--green-soft); border-color: var(--green); color: var(--ink-deep); }
+  .opts label.na { background: transparent; border-style: dashed; color: var(--muted); }
+  .opts label.na:has(input:checked) { background: var(--green-pale); color: var(--ink); }
+  .checks label { flex: 1 1 calc(50% - 8px); }
+  .stars { display: flex; gap: 6px; direction: ltr; }
+  html[dir="rtl"] .stars { justify-content: flex-end; flex-direction: row-reverse; }
+  .stars label { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 14px; flex-direction: column; gap: 0; font-family: var(--display); }
+  .stars input { position: absolute; opacity: 0; pointer-events: none; }
+  .stars svg { width: 26px; height: 26px; fill: var(--line); }
+  .stars span { font-size: .78rem; color: var(--muted); }
+  .stars label.on svg { fill: var(--gold-mid); }
+  .stars label:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .scale-ends { display: flex; justify-content: space-between; max-width: 316px; font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  textarea, input[type=tel] { width: 100%; font: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  textarea { min-height: 110px; resize: vertical; }
+  textarea:focus, input[type=tel]:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(23,96,74,.15); }
+  .err { color: var(--bad); font-size: .86rem; margin: 8px 0 0; display: none; }
+  .missing .err { display: block; }
+  .submit { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font-family: var(--display); font-weight: 500; font-size: 1.05rem; cursor: pointer; }
+  .btn:hover { background: var(--ink); }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .small { font-size: .86rem; color: var(--muted); margin: 0; }
+  .alert { display: none; background: #fbeae6; border: 1px solid #e9c2b9; color: var(--bad); border-radius: 12px; padding: 12px 14px; }
+  .alert.show { display: block; }
+  .done { display: none; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 40px 24px; }
+  .done svg { width: 56px; height: 56px; color: var(--green); }
+  .done h2 { font-family: var(--display); font-weight: 500; margin: 10px 0 6px; }
+  .done p { color: var(--muted); margin: 0 0 18px; }
+  body.sent form, body.sent .intro { display: none; }
+  body.sent .done { display: block; }
+  .ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+  footer { border-top: 1px solid var(--line); background: var(--white); padding-block: 22px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+  @media (max-width: 560px) {
+    .brand span { display: none; }
+    fieldset, .q { padding: 16px 14px 16px; }
+    .checks label { flex-basis: 100%; }
+    .opts label { flex: 1 1 calc(50% - 8px); }
+    .stars label { width: auto; flex: 1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/logo-mark.png" alt=""><span data-t="clinic"></span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="bn">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1 data-t="title"></h1>
+    <p data-t="intro"></p>
+    <small data-t="reqNote"></small>
+  </div>
+
+  <form id="survey" novalidate>
+    <div id="questions"></div>
+    <div class="submit">
+      <div class="alert" id="alert" role="alert"></div>
+      <button class="btn" type="submit" id="send" data-t="send"></button>
+      <p class="small" data-t="privacy"></p>
+    </div>
+  </form>
+
+  <div class="done" id="done" role="status" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>
+    <h2 data-t="thanks"></h2>
+    <p data-t="thanksText"></p>
+    <a class="btn" href="./" data-t="home"></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-t="foot"></span>
+    <a href="legal.html#privacy" data-t="privacyLink"></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Answers go to the clinic's Google Form. Values must match the form's options exactly.
+  const FORM_URL = 'https://docs.google.com/forms/d/1NRPPdfknKOaQvNM7sUpgfPp3D9D8RPRTiDbXUljdifE/formResponse';
+
+  const SCALE = [
+    { v: 'راضي جداً Very Satisfied', en: 'Very satisfied', ar: 'راضٍ جداً', bn: 'খুব সন্তুষ্ট' },
+    { v: 'راضي Satisfied', en: 'Satisfied', ar: 'راضٍ', bn: 'সন্তুষ্ট' },
+    { v: 'محايد Neutral', en: 'Neutral', ar: 'محايد', bn: 'নিরপেক্ষ' },
+    { v: 'غير راضي Dissatisfied', en: 'Dissatisfied', ar: 'غير راضٍ', bn: 'অসন্তুষ্ট' },
+    { v: 'غير راضي جداً Very Dissatisfied', en: 'Very dissatisfied', ar: 'غير راضٍ جداً', bn: 'খুব অসন্তুষ্ট' }
+  ];
+  const NA = { v: 'لم أقم بزيارة هذا القسم  Did not visit this department', en: 'Did not visit this department', ar: 'لم أقم بزيارة هذا القسم', bn: 'এই বিভাগে যাইনি', na: true };
+
+  const DEPTS = [
+    { v: 'الطوارئ / Emergency', en: 'Emergency', ar: 'الطوارئ', bn: 'জরুরি বিভাগ' },
+    { v: 'عيادة الجراحة العامة / General Surgery Clinic', en: 'General Surgery Clinic', ar: 'عيادة الجراحة العامة', bn: 'জেনারেল সার্জারি ক্লিনিক' },
+    { v: 'عيادة العظام / Orthopedics Clinic', en: 'Orthopedics Clinic', ar: 'عيادة العظام', bn: 'অর্থোপেডিক্স (হাড়) ক্লিনিক' },
+    { v: 'عيادة الأسنان / Dental Clinic', en: 'Dental Clinic', ar: 'عيادة الأسنان', bn: 'ডেন্টাল ক্লিনিক' },
+    { v: 'عيادة النساء والولادة / Obstetrics & Gynecology Clinic', en: 'Obstetrics & Gynecology Clinic', ar: 'عيادة النساء والولادة', bn: 'গাইনি ও প্রসূতি ক্লিনিক' },
+    { v: 'عيادة الأطفال / Pediatric Clinic', en: 'Pediatric Clinic', ar: 'عيادة الأطفال', bn: 'শিশু ক্লিনিক' },
+    { v: 'عيادة الباطنية - طب الأسرة / Internal Medicine  - Family Medicine Clinic', en: 'Internal Medicine / Family Medicine Clinic', ar: 'عيادة الباطنية - طب الأسرة', bn: 'মেডিসিন ও ফ্যামিলি মেডিসিন ক্লিনিক' },
+    { v: 'المختبر / Laboratory', en: 'Laboratory', ar: 'المختبر', bn: 'ল্যাবরেটরি' },
+    { v: 'الأشعة / Radiology', en: 'Radiology', ar: 'الأشعة', bn: 'রেডিওলজি (এক্স-রে)' },
+    { v: 'الصيدلية / Pharmacy', en: 'Pharmacy', ar: 'الصيدلية', bn: 'ফার্মেসি' }
+  ];
+
+  // type: check (many), scale (5 levels), scaleNA (5 levels + did not visit), stars (1-5), text, tel
+  const QS = [
+    { id: 1650531262, type: 'check', en: 'Visited clinics or departments', ar: 'العيادات أو الأقسام التي تم زيارتها', bn: 'যে ক্লিনিক বা বিভাগে গিয়েছিলেন', hint: { en: 'Choose all that apply.', ar: 'اختر كل ما ينطبق.', bn: 'প্রযোজ্য সবগুলো বেছে নিন।' } },
+    { id: 1318576972, type: 'scale', en: 'Reception staff’s courtesy', ar: 'لباقة طاقم الاستقبال', bn: 'রিসেপশন কর্মীদের সৌজন্য' },
+    { id: 1448793196, type: 'scale', en: 'Comfort level in the waiting area', ar: 'مستوى الراحة في منطقة الانتظار', bn: 'অপেক্ষার জায়গায় আরাম' },
+    { id: 1040138012, type: 'scale', en: 'Waiting time before receiving the requested service', ar: 'فترة الانتظار قبل الحصول على الخدمة المطلوبة', bn: 'সেবা পাওয়ার আগে অপেক্ষার সময়' },
+    { id: 1657277796, type: 'scale', en: 'Level of cleanliness and tidiness of the venue', ar: 'مستوى النظافة وترتيب المكان', bn: 'পরিষ্কার-পরিচ্ছন্নতা ও গোছানো ভাব' },
+    { id: 1354973412, type: 'scale', en: 'Insurance approval staff helpfulness and professionalism', ar: 'مستوى تعاون واحترافية طاقم موافقات التأمين', bn: 'ইনস্যুরেন্স অনুমোদন কর্মীদের সহযোগিতা ও পেশাদারিত্ব' },
+    { id: 1556359996, type: 'scale', en: 'Nursing staff care and professionalism', ar: 'مستوى رعاية واحترافية الطاقم التمريضي', bn: 'নার্সদের যত্ন ও পেশাদারিত্ব' },
+    { id: 126426974, type: 'scale', en: 'Physicians’ care and professionalism', ar: 'مستوى رعاية واحترافية الأطباء', bn: 'ডাক্তারদের যত্ন ও পেশাদারিত্ব' },
+    { id: 531023449, type: 'scale', en: 'Physician’s attentiveness, explanation of diagnosis and treatment, and responsiveness to your questions', ar: 'إنصات الطبيب، وشرحه للتشخيص والعلاج، والرد على استفساراتكم', bn: 'ডাক্তার মন দিয়ে শুনেছেন, রোগনির্ণয় ও চিকিৎসা বুঝিয়ে বলেছেন এবং আপনার প্রশ্নের উত্তর দিয়েছেন' },
+    { id: 19856532, type: 'scaleNA', en: 'Services and procedures in the clinics', ar: 'الخدمات والإجراءات في العيادات', bn: 'ক্লিনিকের সেবা ও প্রক্রিয়া' },
+    { id: 538052408, type: 'scaleNA', en: 'Services and procedures in the dental clinic', ar: 'الخدمات والإجراءات في عيادة الأسنان', bn: 'ডেন্টাল ক্লিনিকের সেবা ও প্রক্রিয়া' },
+    { id: 1051898707, type: 'scaleNA', en: 'Services and procedures in the emergency department', ar: 'الخدمات والإجراءات في قسم الطوارئ', bn: 'জরুরি বিভাগের সেবা ও প্রক্রিয়া' },
+    { id: 372447127, type: 'scaleNA', en: 'Services and procedures in the laboratory department', ar: 'الخدمات والإجراءات في قسم المختبر', bn: 'ল্যাবরেটরির সেবা ও প্রক্রিয়া' },
+    { id: 908746107, type: 'scaleNA', en: 'Services and procedures in the radiology department', ar: 'الخدمات والإجراءات في قسم الأشعة', bn: 'রেডিওলজি (এক্স-রে) বিভাগের সেবা ও প্রক্রিয়া' },
+    { id: 1937739623, type: 'scaleNA', en: 'Services and procedures in the pharmacy department', ar: 'الخدمات والإجراءات في قسم الصيدلية', bn: 'ফার্মেসির সেবা ও প্রক্রিয়া' },
+    { id: 33132293, type: 'scale', en: 'The administrative team’s responsiveness to your inquiries', ar: 'تعامل الفريق الإداري في الرد على استفساراتكم', bn: 'আপনার প্রশ্নের উত্তরে প্রশাসনিক টিমের আচরণ' },
+    { id: 1223233848, type: 'scale', en: 'Availability of accessible parking and facilities for people with disabilities', ar: 'توفر المواقف والمرافق المخصصة للأشخاص ذوي الإعاقة', bn: 'প্রতিবন্ধী ব্যক্তিদের জন্য পার্কিং ও সুবিধার ব্যবস্থা' },
+    { id: 558095667, type: 'scale', en: 'Your overall satisfaction with your experience at the complex', ar: 'مدى رضاكم العام عن تجربتكم داخل المجمع', bn: 'কমপ্লেক্সে আপনার অভিজ্ঞতায় সার্বিক সন্তুষ্টি' },
+    { id: 972828471, type: 'stars', en: 'How would you rate your general experience of the complex?', ar: 'كيف تقيم تجربتك العامة للمجمع؟', bn: 'কমপ্লেক্সে আপনার সার্বিক অভিজ্ঞতাকে কত দেবেন?' },
+    { id: 1493657302, type: 'text', optional: true, en: 'Please write your comments or suggestions to improve our services', ar: 'فضلاً أضف ملاحظتك أو مقترحاتك لتحسين مستوى خدماتنا', bn: 'আমাদের সেবা উন্নত করতে আপনার মন্তব্য বা পরামর্শ লিখুন' },
+    { id: 178401472, type: 'tel', en: 'Mobile number', ar: 'رقم الجوال', bn: 'মোবাইল নম্বর' }
+  ];
+
+  const T = {
+    en: {
+      clinic: 'Ahram Alnahda Medical Complex', title: 'Visitor Satisfaction and Complaints Survey',
+      intro: 'Dear visitor, please rate your experience at Ahram Alnahda Medical Complex to help us improve our services.',
+      reqNote: 'Questions marked * are required. It takes about 3 minutes.', optional: '(optional)',
+      send: 'Send my answers', sending: 'Sending…',
+      privacy: 'Your answers go only to the clinic’s management and are used to improve our services. We may contact you on your mobile number about a complaint.',
+      privacyLink: 'Patient Privacy Policy', foot: 'Ahram Alnahda Medical Complex · Madinah',
+      missing: 'Please answer the questions highlighted in red.', pick: 'Please choose an answer.', pickMany: 'Please choose at least one.',
+      phoneErr: 'Please enter a valid mobile number.', netErr: 'We couldn’t send your answers. Please check your internet connection and try again.',
+      poor: 'Poor', excellent: 'Excellent',
+      thanks: 'Thank you for your feedback', thanksText: 'Your answers have been sent to the clinic’s management. We read every response.', home: 'Back to the home page'
+    },
+    ar: {
+      clinic: 'مجمع أهرام النهضة الطبي', title: 'استبيان رضا المراجعين والشكاوي',
+      intro: 'عزيزي المراجع، نأمل منكم تقييم تجربتكم في مجمع أهرام النهضة لمساعدتنا في تطوير خدماتنا والارتقاء بها.',
+      reqNote: 'الأسئلة المعلّمة بـ * إلزامية. يستغرق الاستبيان نحو 3 دقائق.', optional: '(اختياري)',
+      send: 'إرسال الإجابات', sending: 'جارٍ الإرسال…',
+      privacy: 'تصل إجاباتك إلى إدارة المجمع فقط، وتُستخدم لتحسين خدماتنا. قد نتواصل معك على رقم جوالك بخصوص الشكوى.',
+      privacyLink: 'سياسة خصوصية المرضى', foot: 'مجمع أهرام النهضة الطبي · المدينة المنورة',
+      missing: 'يرجى الإجابة على الأسئلة المحددة باللون الأحمر.', pick: 'يرجى اختيار إجابة.', pickMany: 'يرجى اختيار خيار واحد على الأقل.',
+      phoneErr: 'يرجى إدخال رقم جوال صحيح.', netErr: 'تعذّر إرسال إجاباتك. يرجى التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.',
+      poor: 'ضعيف', excellent: 'ممتاز',
+      thanks: 'شكراً لمشاركتكم', thanksText: 'تم إرسال إجاباتكم إلى إدارة المجمع، ونطّلع على كل رد.', home: 'العودة إلى الصفحة الرئيسية'
+    },
+    bn: {
+      clinic: 'আহরাম আল নাহদা মেডিকেল কমপ্লেক্স', title: 'রোগী সন্তুষ্টি ও অভিযোগ জরিপ',
+      intro: 'প্রিয় রোগী, আমাদের সেবা উন্নত করতে আহরাম আল নাহদা মেডিকেল কমপ্লেক্সে আপনার অভিজ্ঞতা মূল্যায়ন করুন।',
+      reqNote: '* চিহ্নিত প্রশ্নগুলোর উত্তর দেওয়া আবশ্যক। সময় লাগবে প্রায় ৩ মিনিট।', optional: '(ঐচ্ছিক)',
+      send: 'উত্তর পাঠান', sending: 'পাঠানো হচ্ছে…',
+      privacy: 'আপনার উত্তর শুধু ক্লিনিকের ব্যবস্থাপনার কাছে যায় এবং সেবা উন্নত করতে ব্যবহার করা হয়। অভিযোগের বিষয়ে আমরা আপনার মোবাইল নম্বরে যোগাযোগ করতে পারি।',
+      privacyLink: 'রোগীর গোপনীয়তা নীতি', foot: 'আহরাম আল নাহদা মেডিকেল কমপ্লেক্স · মদিনা',
+      missing: 'লাল চিহ্নিত প্রশ্নগুলোর উত্তর দিন।', pick: 'একটি উত্তর বেছে নিন।', pickMany: 'অন্তত একটি বেছে নিন।',
+      phoneErr: 'সঠিক মোবাইল নম্বর লিখুন।', netErr: 'উত্তর পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+      poor: 'খারাপ', excellent: 'চমৎকার',
+      thanks: 'আপনার মতামতের জন্য ধন্যবাদ', thanksText: 'আপনার উত্তর ক্লিনিকের ব্যবস্থাপনার কাছে পাঠানো হয়েছে। আমরা প্রতিটি উত্তর পড়ি।', home: 'হোম পেজে ফিরে যান'
+    }
+  };
+
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  let lang = root.lang;
+  const NUM = { en: n => n, ar: n => n, bn: n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) };
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+
+  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  function build() {
+    const keep = new FormData($('survey')); const kept = {};
+    for (const [k, v] of keep.entries()) (kept[k] = kept[k] || []).push(v);
+    const t = T[lang], box = $('questions'); box.replaceChildren();
+    QS.forEach((q, i) => {
+      const name = 'entry.' + q.id, num = `<span class="num">${NUM[lang](i + 1)}.</span>`;
+      const reqMark = q.optional ? ` <span class="hint" style="display:inline">${t.optional}</span>` : '<span class="req" aria-hidden="true">*</span>';
+      if (q.type === 'text' || q.type === 'tel') {
+        const w = el('div', 'q'); w.dataset.q = q.id;
+        const lab = el('label', '', num + esc(q[lang]) + reqMark); lab.htmlFor = 'f' + q.id;
+        const inp = q.type === 'text' ? el('textarea') : el('input');
+        inp.id = 'f' + q.id; inp.name = name;
+        if (q.type === 'tel') { inp.type = 'tel'; inp.inputMode = 'tel'; inp.autocomplete = 'tel'; inp.placeholder = '05X XXX XXXX'; inp.dir = 'ltr'; inp.required = true; }
+        if (kept[name]) inp.value = kept[name][0];
+        w.append(lab, inp, el('p', 'err', q.type === 'tel' ? t.phoneErr : t.pick)); box.append(w); return;
+      }
+      const fs = el('fieldset'); fs.dataset.q = q.id;
+      const lg = el('legend', '', num + esc(q[lang]) + reqMark + (q.hint ? `<span class="hint">${esc(q.hint[lang])}</span>` : ''));
+      fs.append(lg);
+      let opts;
+      if (q.type === 'check') {
+        opts = el('div', 'opts checks');
+        DEPTS.forEach(o => { const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.name = name; c.value = o.v; if ((kept[name] || []).includes(o.v)) c.checked = true; l.append(c, document.createTextNode(o[lang])); opts.append(l); });
+      } else if (q.type === 'stars') {
+        opts = el('div', 'opts stars');
+        for (let n = 1; n <= 5; n++) { const l = el('label'); const r = el('input'); r.type = 'radio'; r.name = name; r.value = String(n); r.setAttribute('aria-label', String(n)); if ((kept[name] || [])[0] === String(n)) r.checked = true; l.append(r); l.insertAdjacentHTML('beforeend', star + `<span>${NUM[lang](n)}</span>`); opts.append(l); }
+        opts.addEventListener('change', paintStars);
+      } else {
+        opts = el('div', 'opts');
+        (q.type === 'scaleNA' ? SCALE.concat(NA) : SCALE).forEach(o => { const l = el('label', o.na ? 'na' : ''); const r = el('input'); r.type = 'radio'; r.name = name; r.value = o.v; if ((kept[name] || [])[0] === o.v) r.checked = true; l.append(r, document.createTextNode(o[lang])); opts.append(l); });
+      }
+      fs.append(opts);
+      if (q.type === 'stars') { const ends = el('div', 'scale-ends'); ends.append(el('span', '', esc(t.poor)), el('span', '', esc(t.excellent))); fs.append(ends); }
+      fs.append(el('p', 'err', q.type === 'check' ? t.pickMany : t.pick));
+      box.append(fs);
+    });
+    paintStars();
+  }
+  function paintStars() {
+    document.querySelectorAll('.stars').forEach(s => {
+      const v = +(s.querySelector('input:checked')?.value || 0);
+      s.querySelectorAll('label').forEach((l, i) => l.classList.toggle('on', i < v));
+    });
+  }
+
+  function setLang(l) {
+    lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('ahramSiteLang', l); } catch (e) {}
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[l][e.dataset.t]; });
+    document.title = T[l].title + ' · ' + T[l].clinic;
+    build();
+  }
+  document.querySelectorAll('.langs button').forEach(b => { b.onclick = () => setLang(b.dataset.lang); });
+
+  function validate() {
+    const f = $('survey'); let first = null;
+    QS.forEach(q => {
+      const box = f.querySelector(`[data-q="${q.id}"]`), name = 'entry.' + q.id;
+      let ok = true;
+      if (q.optional) ok = true;
+      else if (q.type === 'tel') ok = /^\+?[0-9 ]{9,15}$/.test(f.elements[name].value.trim());
+      else ok = !!f.querySelector(`[name="${name}"]:checked`);
+      box.classList.toggle('missing', !ok);
+      if (!ok && !first) first = box;
+    });
+    return first;
+  }
+  $('survey').addEventListener('change', e => { const b = e.target.closest('[data-q]'); if (b && b.classList.contains('missing')) validate(); });
+
+  $('survey').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = T[lang], alert = $('alert');
+    const first = validate();
+    if (first) { alert.textContent = t.missing; alert.classList.add('show'); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); (first.querySelector('input,textarea') || first).focus({ preventScroll: true }); return; }
+    alert.classList.remove('show');
+    const body = new URLSearchParams();
+    for (const [k, v] of new FormData($('survey')).entries()) if (String(v).trim()) body.append(k, String(v).trim());
+    const btn = $('send'); btn.disabled = true; btn.textContent = t.sending;
+    try {
+      await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body });
+      document.body.classList.add('sent'); window.scrollTo(0, 0); $('done').focus();
+    } catch (err) {
+      alert.textContent = t.netErr; alert.classList.add('show');
+    } finally { btn.disabled = false; btn.textContent = t.send; }
+  });
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
