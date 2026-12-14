@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Policies · Ahram Alnahda Medical Complex · مجمع أهرام النهضة الطبي</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<script>
+  (function(){var l='en';try{var q=(location.search.match(/[?&]lang=(en|ar|bn)\b/)||[])[1];var s=q||localStorage.getItem('ahramSiteLang');if(s==='en'||s==='bn'||s==='ar')l=s;}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #0e3d2e; --ink-deep: #0a2a20; --green: #17604a; --green-soft: #dbe9df; --green-pale: #eef5ef;
+    --ground: #fbf5e4; --white: #ffffff; --line: #e7dcbd; --muted: #586a5f; --gold: #e3c47e; --gold-deep: #b48a3a;
+    --display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  html[lang="ar"] { --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+  html[lang="bn"] { --display: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; --body: "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 1rem; line-height: 1.7; }
+  a { color: var(--green); }
+  .wrap { width: min(820px, 100% - 40px); margin-inline: auto; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(251,245,228,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-deep); font-family: var(--display); font-weight: 600; line-height: 1.2; }
+  .brand img { width: 40px; height: 40px; }
+  .langs { display: flex; gap: 4px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .langs button { border: 0; background: none; border-radius: 7px; padding: 6px 10px; font: inherit; font-size: .88rem; color: var(--ink); cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .langs button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  main { padding-block: 34px 60px; }
+  [data-l] { display: none; }
+  html[lang="en"] [data-l="en"], html[lang="ar"] [data-l="ar"], html[lang="bn"] [data-l="bn"] { display: block; }
+  h1 { font-family: var(--display); font-weight: 500; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.25; margin: 0 0 6px; color: var(--ink-deep); }
+  .updated { color: var(--muted); font-size: .92rem; margin: 0 0 22px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .toc a { display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); text-decoration: none; font-size: .92rem; color: var(--ink); }
+  .toc a:hover { background: var(--green-soft); }
+  section { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin: 0 0 10px; color: var(--ink-deep); }
+  section p, section li { color: #2c4a3d; }
+  section ul { padding-inline-start: 20px; margin: 0; }
+  section li { margin-bottom: 8px; }
+  .note { background: var(--green-pale); border-color: var(--green-soft); }
+  footer { border-top: 1px solid var(--line); background: var(--white); padding-block: 22px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+  .ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+  @media (max-width: 560px) {
+    .brand span { display: none; }
+    section { padding: 18px 18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/logo-mark.png" alt=""><span data-l="en">Ahram Alnahda Medical Complex</span><span data-l="ar">مجمع أهرام النهضة الطبي</span><span data-l="bn">আহরাম আল নাহদা মেডিকেল কমপ্লেক্স</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="bn">বাংলা</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ ENGLISH ============ -->
+<div data-l="en" lang="en">
+  <h1>Policies</h1>
+  <p class="updated">Last updated: 14 December 2026</p>
+  <ul class="toc">
+    <li><a href="#terms">Terms of Use</a></li>
+    <li><a href="#privacy">Patient Privacy Policy</a></li>
+    <li><a href="#booking">Appointment Booking Disclaimer</a></li>
+    <li><a href="#medical">Medical Disclaimer</a></li>
+    <li><a href="#cookies">Cookie Policy</a></li>
+  </ul>
+
+  <section id="terms">
+    <h2>Website Terms of Use</h2>
+    <ul>
+      <li>This website is run by Ahram Alnahda Medical Complex (Ahram Alnahda Company, Commercial Registration No. 7050332910, Ministry of Health licence No. 4800090226), Al-Azhari, Bir Uthman, Madinah, Saudi Arabia. By using it, you agree to these terms.</li>
+      <li>The website gives general information about our departments, doctors, services and opening hours. We work to keep it accurate, but details such as doctors' schedules can change without notice. Please confirm with reception before your visit.</li>
+      <li>You may use the website for personal, non-commercial purposes. The text, logo and images belong to the clinic and may not be copied or reused without our written permission.</li>
+      <li>Links to WhatsApp, Google Maps and social media take you to services run by other companies. Their own terms and privacy policies apply there.</li>
+      <li>To the extent permitted by law, we are not responsible for any loss that results from using, or relying on, information on this website.</li>
+      <li>These terms are governed by the laws of the Kingdom of Saudi Arabia. We may update them from time to time; the date at the top of this page shows the latest version.</li>
+    </ul>
+  </section>
+
+  <section id="privacy">
+    <h2>Patient Privacy Policy</h2>
+    <ul>
+      <li>We respect your privacy and handle personal data in line with the Saudi Personal Data Protection Law (PDPL) and Ministry of Health regulations.</li>
+      <li><b>What this website collects:</b> the booking form does not save your details or send them to our servers. When you press the button, your details are placed into a WhatsApp message that you choose whether to send to our reception.</li>
+      <li><b>What we receive:</b> if you send that message, we receive your name, mobile number, the department, doctor, day and time you chose, and any note you add. We use this only to arrange your appointment and to contact you about it.</li>
+      <li><b>Medical information:</b> please do not send detailed medical information over WhatsApp. Your medical records are kept confidential at the clinic and are only seen by authorised staff involved in your care.</li>
+      <li><b>Sharing:</b> we never sell your data. We share it only when the law or health authorities require it, or with your insurance company when you ask us to.</li>
+      <li><b>Your rights:</b> you can ask to see, correct or delete the personal data we hold about you, or withdraw your consent, by contacting us at <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> or <a class="ltr" href="tel:+966557496343">055 749 6343</a>.</li>
+      <li>WhatsApp is operated by Meta; its own privacy policy applies to messages you send through it.</li>
+    </ul>
+  </section>
+
+  <section id="booking">
+    <h2>Appointment Booking Disclaimer</h2>
+    <ul>
+      <li>Sending a booking request does not confirm an appointment. Your appointment is only confirmed when our reception replies to you.</li>
+      <li>The day, time and doctor you request depend on availability. We may offer you a different time or doctor.</li>
+      <li>Walk-ins are welcome, but patients with a confirmed booking may be seen first.</li>
+      <li>Please arrive a few minutes early and bring your ID (Iqama or national ID) and your insurance card if you have one.</li>
+      <li>If you cannot come, please let us know on WhatsApp as early as possible.</li>
+      <li>Do not use the booking form or WhatsApp for emergencies. In an emergency, call 997 or go to the nearest emergency department.</li>
+    </ul>
+  </section>
+
+  <section id="medical">
+    <h2>Medical Disclaimer</h2>
+    <ul>
+      <li>Information on this website, including the "Which doctor do I need?" guide, is general guidance only. It is not medical advice, a diagnosis or treatment.</li>
+      <li>Always ask a qualified doctor about your health, and do not delay or ignore medical advice because of something you read here.</li>
+      <li>Doctor profiles describe each doctor's specialty. They do not promise any particular result.</li>
+      <li>For chest pain, trouble breathing, heavy bleeding, or a child who is not responding, call 997 immediately.</li>
+    </ul>
+  </section>
+
+  <section id="cookies">
+    <h2>Cookie Policy</h2>
+    <ul>
+      <li>This website does not use cookies for advertising or tracking.</li>
+      <li>It saves one small setting in your browser, your chosen language, so the site opens in that language next time. You can clear it at any time in your browser settings.</li>
+      <li>Fonts are loaded from Google Fonts, which receives your IP address in order to deliver them. Our hosting provider may record basic technical data, such as IP address and browser type, to keep the site secure.</li>
+      <li>Google Maps, WhatsApp and social media links open services that may set their own cookies under their own policies.</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <p>Questions about these policies? Contact us at <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> or <a class="ltr" href="tel:+966557496343">055 749 6343</a>. <a href="./">Back to the home page</a></p>
+  </section>
+</div>
+
+<!-- ============ ARABIC ============ -->
+<div data-l="ar" lang="ar" dir="rtl">
+  <h1>السياسات</h1>
+  <p class="updated">آخر تحديث: 14 ديسمبر 2026</p>
+  <ul class="toc">
+    <li><a href="#terms">شروط الاستخدام</a></li>
+    <li><a href="#privacy">سياسة خصوصية المرضى</a></li>
+    <li><a href="#booking">إخلاء المسؤولية عن حجز المواعيد</a></li>
+    <li><a href="#medical">إخلاء المسؤولية الطبية</a></li>
+    <li><a href="#cookies">سياسة ملفات تعريف الارتباط</a></li>
+  </ul>
+
+  <section id="terms-ar">
+    <h2>شروط استخدام الموقع</h2>
+    <ul>
+      <li>يُدار هذا الموقع من قِبل مجمع أهرام النهضة الطبي (شركة أهرام النهضة، الرقم الوطني الموحد 7050332910، ترخيص وزارة الصحة رقم 4800090226)، الأزهري، حي بئر عثمان، المدينة المنورة، المملكة العربية السعودية. باستخدامك للموقع فإنك توافق على هذه الشروط.</li>
+      <li>يقدم الموقع معلومات عامة عن أقسامنا وأطبائنا وخدماتنا وأوقات العمل. نحرص على دقتها، لكن بعض التفاصيل مثل مواعيد الأطباء قد تتغير دون إشعار مسبق، لذا يرجى التأكد من الاستقبال قبل الزيارة.</li>
+      <li>يمكنك استخدام الموقع لأغراض شخصية غير تجارية. النصوص والشعار والصور ملك للمجمع، ولا يجوز نسخها أو إعادة استخدامها دون إذن كتابي منا.</li>
+      <li>الروابط إلى واتساب وخرائط Google ومواقع التواصل الاجتماعي تنقلك إلى خدمات تديرها شركات أخرى، وتسري عليها شروطها وسياسات الخصوصية الخاصة بها.</li>
+      <li>في الحدود التي يسمح بها النظام، لا نتحمل المسؤولية عن أي ضرر ينتج عن استخدام المعلومات الواردة في هذا الموقع أو الاعتماد عليها.</li>
+      <li>تخضع هذه الشروط لأنظمة المملكة العربية السعودية. قد نقوم بتحديثها من وقت لآخر، ويوضح التاريخ أعلى الصفحة آخر إصدار.</li>
+    </ul>
+  </section>
+
+  <section id="privacy-ar">
+    <h2>سياسة خصوصية المرضى</h2>
+    <ul>
+      <li>نحترم خصوصيتك ونتعامل مع البيانات الشخصية وفقاً لنظام حماية البيانات الشخصية في المملكة العربية السعودية وأنظمة وزارة الصحة.</li>
+      <li><b>ما يجمعه الموقع:</b> نموذج الحجز لا يحفظ بياناتك ولا يرسلها إلى خوادمنا. عند الضغط على الزر تُوضع بياناتك في رسالة واتساب، ولك أن تختار إرسالها إلى الاستقبال أو لا.</li>
+      <li><b>ما نستلمه:</b> إذا أرسلت الرسالة نستلم اسمك ورقم جوالك والقسم والطبيب واليوم والوقت الذي اخترته وأي ملاحظة تضيفها، ونستخدمها فقط لترتيب موعدك والتواصل معك بشأنه.</li>
+      <li><b>المعلومات الطبية:</b> يرجى عدم إرسال معلومات طبية تفصيلية عبر واتساب. تُحفظ سجلاتك الطبية بسرية تامة في المجمع، ولا يطّلع عليها إلا الموظفون المخوّلون المشاركون في رعايتك.</li>
+      <li><b>المشاركة:</b> لا نبيع بياناتك أبداً، ولا نشاركها إلا عندما يقتضي النظام أو الجهات الصحية ذلك، أو مع شركة التأمين بناءً على طلبك.</li>
+      <li><b>حقوقك:</b> يمكنك طلب الاطلاع على بياناتك الشخصية لدينا أو تصحيحها أو حذفها، أو سحب موافقتك، بالتواصل معنا عبر <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> أو <a class="ltr" href="tel:+966557496343">055 749 6343</a>.</li>
+      <li>تطبيق واتساب تديره شركة Meta، وتسري سياسة الخصوصية الخاصة به على الرسائل المرسلة من خلاله.</li>
+    </ul>
+  </section>
+
+  <section id="booking-ar">
+    <h2>إخلاء المسؤولية عن حجز المواعيد</h2>
+    <ul>
+      <li>إرسال طلب الحجز لا يعني تأكيد الموعد، ولا يُعد الموعد مؤكداً إلا بعد رد الاستقبال عليك.</li>
+      <li>اليوم والوقت والطبيب المطلوب حسب التوفر، وقد نقترح عليك وقتاً أو طبيباً آخر.</li>
+      <li>نستقبل المراجعين دون موعد، لكن قد تكون الأولوية لأصحاب المواعيد المؤكدة.</li>
+      <li>يرجى الحضور قبل الموعد ببضع دقائق وإحضار الهوية الوطنية أو الإقامة وبطاقة التأمين إن وجدت.</li>
+      <li>إذا تعذّر عليك الحضور، يرجى إبلاغنا عبر واتساب في أقرب وقت.</li>
+      <li>لا تستخدم نموذج الحجز أو واتساب في الحالات الطارئة. في حالات الطوارئ اتصل على 997 أو توجّه إلى أقرب قسم طوارئ.</li>
+    </ul>
+  </section>
+
+  <section id="medical-ar">
+    <h2>إخلاء المسؤولية الطبية</h2>
+    <ul>
+      <li>المعلومات في هذا الموقع، ومنها دليل «أي طبيب أحتاج؟»، إرشادات عامة فقط، وليست استشارة طبية أو تشخيصاً أو علاجاً.</li>
+      <li>استشر دائماً طبيباً مؤهلاً بشأن صحتك، ولا تؤخر أو تتجاهل النصيحة الطبية بسبب ما تقرأه هنا.</li>
+      <li>تعرض ملفات الأطباء تخصص كل طبيب، ولا تَعِد بنتيجة معينة.</li>
+      <li>في حالات ألم الصدر أو صعوبة التنفس أو النزيف الشديد أو عدم استجابة الطفل، اتصل على 997 فوراً.</li>
+    </ul>
+  </section>
+
+  <section id="cookies-ar">
+    <h2>سياسة ملفات تعريف الارتباط (الكوكيز)</h2>
+    <ul>
+      <li>لا يستخدم هذا الموقع ملفات تعريف الارتباط لأغراض الإعلان أو التتبع.</li>
+      <li>يحفظ الموقع إعداداً واحداً صغيراً في متصفحك، وهو اللغة التي اخترتها، ليفتح بها في المرة القادمة. يمكنك حذفه في أي وقت من إعدادات المتصفح.</li>
+      <li>يتم تحميل الخطوط من Google Fonts التي تستلم عنوان IP الخاص بك لتقديمها. وقد تسجّل جهة الاستضافة بيانات تقنية أساسية مثل عنوان IP ونوع المتصفح للحفاظ على أمان الموقع.</li>
+      <li>روابط خرائط Google وواتساب ومواقع التواصل الاجتماعي تفتح خدمات قد تستخدم ملفات تعريف ارتباط خاصة بها وفق سياساتها.</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <p>لأي استفسار حول هذه السياسات تواصل معنا عبر <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> أو <a class="ltr" href="tel:+966557496343">055 749 6343</a>. <a href="./">العودة إلى الصفحة الرئيسية</a></p>
+  </section>
+</div>
+
+<!-- ============ BENGALI ============ -->
+<div data-l="bn" lang="bn">
+  <h1>নীতিমালা</h1>
+  <p class="updated">সর্বশেষ হালনাগাদ: ১৪ ডিসেম্বর ২০২৬</p>
+  <ul class="toc">
+    <li><a href="#terms">ব্যবহারের শর্তাবলি</a></li>
+    <li><a href="#privacy">রোগীর গোপনীয়তা নীতি</a></li>
+    <li><a href="#booking">অ্যাপয়েন্টমেন্ট বুকিং সংক্রান্ত দায়মুক্তি</a></li>
+    <li><a href="#medical">চিকিৎসা সংক্রান্ত দায়মুক্তি</a></li>
+    <li><a href="#cookies">কুকি নীতি</a></li>
+  </ul>
+
+  <section id="terms-bn">
+    <h2>ওয়েবসাইট ব্যবহারের শর্তাবলি</h2>
+    <ul>
+      <li>এই ওয়েবসাইটটি পরিচালনা করে আহরাম আল নাহদা মেডিকেল কমপ্লেক্স (আহরাম আল নাহদা কোম্পানি, বাণিজ্যিক নিবন্ধন নম্বর 7050332910, স্বাস্থ্য মন্ত্রণালয় লাইসেন্স নম্বর 4800090226), আজহারি, বীর ওসমান, মদিনা, সৌদি আরব। ওয়েবসাইটটি ব্যবহার করলে আপনি এই শর্তগুলো মেনে নিচ্ছেন।</li>
+      <li>এই ওয়েবসাইটে আমাদের বিভাগ, ডাক্তার, সেবা ও খোলার সময় সম্পর্কে সাধারণ তথ্য দেওয়া হয়। আমরা তথ্য সঠিক রাখার চেষ্টা করি, তবে ডাক্তারদের সময়সূচির মতো তথ্য আগাম নোটিশ ছাড়াই বদলাতে পারে। আসার আগে রিসেপশনে নিশ্চিত হয়ে নিন।</li>
+      <li>আপনি ওয়েবসাইটটি ব্যক্তিগত ও অবাণিজ্যিক কাজে ব্যবহার করতে পারেন। লেখা, লোগো ও ছবি ক্লিনিকের নিজস্ব; আমাদের লিখিত অনুমতি ছাড়া কপি বা পুনরায় ব্যবহার করা যাবে না।</li>
+      <li>হোয়াটসঅ্যাপ, গুগল ম্যাপস ও সোশ্যাল মিডিয়ার লিংক আপনাকে অন্য কোম্পানির সেবায় নিয়ে যায়। সেখানে তাদের নিজস্ব শর্ত ও গোপনীয়তা নীতি প্রযোজ্য।</li>
+      <li>আইনের অনুমোদিত সীমার মধ্যে, এই ওয়েবসাইটের তথ্য ব্যবহার বা তার ওপর নির্ভর করার ফলে কোনো ক্ষতির জন্য আমরা দায়ী থাকব না।</li>
+      <li>এই শর্তাবলি সৌদি আরবের আইন অনুযায়ী পরিচালিত। আমরা মাঝে মাঝে এগুলো হালনাগাদ করতে পারি; পাতার ওপরের তারিখটি সর্বশেষ সংস্করণ নির্দেশ করে।</li>
+    </ul>
+  </section>
+
+  <section id="privacy-bn">
+    <h2>রোগীর গোপনীয়তা নীতি</h2>
+    <ul>
+      <li>আমরা আপনার গোপনীয়তাকে সম্মান করি এবং সৌদি আরবের ব্যক্তিগত তথ্য সুরক্ষা আইন (PDPL) ও স্বাস্থ্য মন্ত্রণালয়ের নিয়ম অনুযায়ী ব্যক্তিগত তথ্য পরিচালনা করি।</li>
+      <li><b>এই ওয়েবসাইট কী সংগ্রহ করে:</b> বুকিং ফর্ম আপনার তথ্য সংরক্ষণ করে না এবং আমাদের সার্ভারে পাঠায় না। বাটনে চাপলে আপনার তথ্য একটি হোয়াটসঅ্যাপ মেসেজে বসে যায়; সেটি রিসেপশনে পাঠাবেন কিনা তা আপনার সিদ্ধান্ত।</li>
+      <li><b>আমরা কী পাই:</b> মেসেজটি পাঠালে আমরা আপনার নাম, মোবাইল নম্বর, পছন্দের বিভাগ, ডাক্তার, দিন ও সময় এবং আপনার লেখা নোট পাই। এগুলো শুধু আপনার অ্যাপয়েন্টমেন্ট ঠিক করা ও সে বিষয়ে যোগাযোগের জন্য ব্যবহার করা হয়।</li>
+      <li><b>চিকিৎসা সংক্রান্ত তথ্য:</b> অনুগ্রহ করে হোয়াটসঅ্যাপে বিস্তারিত চিকিৎসা তথ্য পাঠাবেন না। আপনার মেডিকেল রেকর্ড ক্লিনিকে গোপনে রাখা হয় এবং শুধু আপনার চিকিৎসায় যুক্ত অনুমোদিত কর্মীরাই তা দেখতে পারেন।</li>
+      <li><b>তথ্য শেয়ার:</b> আমরা কখনো আপনার তথ্য বিক্রি করি না। শুধু আইন বা স্বাস্থ্য কর্তৃপক্ষের প্রয়োজনে, অথবা আপনার অনুরোধে আপনার ইনস্যুরেন্স কোম্পানির সাথে শেয়ার করি।</li>
+      <li><b>আপনার অধিকার:</b> আমাদের কাছে থাকা আপনার ব্যক্তিগত তথ্য দেখতে, সংশোধন বা মুছে ফেলতে, অথবা সম্মতি প্রত্যাহার করতে যোগাযোগ করুন: <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> অথবা <a class="ltr" href="tel:+966557496343">055 749 6343</a>।</li>
+      <li>হোয়াটসঅ্যাপ পরিচালনা করে Meta; এর মাধ্যমে পাঠানো মেসেজে তাদের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</li>
+    </ul>
+  </section>
+
+  <section id="booking-bn">
+    <h2>অ্যাপয়েন্টমেন্ট বুকিং সংক্রান্ত দায়মুক্তি</h2>
+    <ul>
+      <li>বুকিং অনুরোধ পাঠানো মানেই অ্যাপয়েন্টমেন্ট নিশ্চিত নয়। রিসেপশন আপনাকে উত্তর দিলে তবেই অ্যাপয়েন্টমেন্ট নিশ্চিত হয়।</li>
+      <li>আপনার চাওয়া দিন, সময় ও ডাক্তার পাওয়া সাপেক্ষ। আমরা অন্য সময় বা অন্য ডাক্তারের প্রস্তাব দিতে পারি।</li>
+      <li>অ্যাপয়েন্টমেন্ট ছাড়াও আসতে পারেন, তবে নিশ্চিত বুকিং থাকা রোগীদের আগে দেখা হতে পারে।</li>
+      <li>অনুগ্রহ করে কয়েক মিনিট আগে আসুন এবং আপনার আইডি (ইকামা বা জাতীয় পরিচয়পত্র) ও ইনস্যুরেন্স কার্ড (যদি থাকে) সাথে আনুন।</li>
+      <li>আসতে না পারলে যত দ্রুত সম্ভব হোয়াটসঅ্যাপে জানিয়ে দিন।</li>
+      <li>জরুরি অবস্থায় বুকিং ফর্ম বা হোয়াটসঅ্যাপ ব্যবহার করবেন না। জরুরি প্রয়োজনে 997 নম্বরে কল করুন বা নিকটস্থ জরুরি বিভাগে যান।</li>
+    </ul>
+  </section>
+
+  <section id="medical-bn">
+    <h2>চিকিৎসা সংক্রান্ত দায়মুক্তি</h2>
+    <ul>
+      <li>এই ওয়েবসাইটের তথ্য, "কোন ডাক্তার দেখাব?" গাইডসহ, শুধু সাধারণ নির্দেশনা। এটি চিকিৎসা পরামর্শ, রোগনির্ণয় বা চিকিৎসা নয়।</li>
+      <li>আপনার স্বাস্থ্য নিয়ে সবসময় একজন যোগ্য ডাক্তারের পরামর্শ নিন। এখানে যা পড়েছেন তার কারণে চিকিৎসা পরামর্শে দেরি বা অবহেলা করবেন না।</li>
+      <li>ডাক্তারদের প্রোফাইলে প্রত্যেকের বিশেষত্ব দেওয়া আছে; এটি কোনো নির্দিষ্ট ফলাফলের নিশ্চয়তা দেয় না।</li>
+      <li>বুকে ব্যথা, শ্বাসকষ্ট, বেশি রক্তপাত বা শিশু সাড়া না দিলে সাথে সাথে 997 নম্বরে কল করুন।</li>
+    </ul>
+  </section>
+
+  <section id="cookies-bn">
+    <h2>কুকি নীতি</h2>
+    <ul>
+      <li>এই ওয়েবসাইট বিজ্ঞাপন বা ট্র্যাকিংয়ের জন্য কুকি ব্যবহার করে না।</li>
+      <li>পরের বার একই ভাষায় খোলার জন্য ওয়েবসাইটটি আপনার ব্রাউজারে শুধু একটি ছোট সেটিং, আপনার বেছে নেওয়া ভাষা, সংরক্ষণ করে। ব্রাউজারের সেটিংস থেকে যেকোনো সময় এটি মুছে ফেলতে পারেন।</li>
+      <li>ফন্টগুলো Google Fonts থেকে লোড হয়, যা ফন্ট দেওয়ার জন্য আপনার IP ঠিকানা পায়। সাইট নিরাপদ রাখতে আমাদের হোস্টিং প্রদানকারী IP ঠিকানা ও ব্রাউজারের ধরনের মতো সাধারণ কারিগরি তথ্য রাখতে পারে।</li>
+      <li>গুগল ম্যাপস, হোয়াটসঅ্যাপ ও সোশ্যাল মিডিয়ার লিংক এমন সেবা খোলে, যারা নিজেদের নীতিমালা অনুযায়ী নিজস্ব কুকি ব্যবহার করতে পারে।</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <p>এই নীতিমালা নিয়ে কোনো প্রশ্ন থাকলে যোগাযোগ করুন: <a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a> অথবা <a class="ltr" href="tel:+966557496343">055 749 6343</a>। <a href="./">হোম পেজে ফিরে যান</a></p>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-l="en">Ahram Alnahda Medical Complex · CR 7050332910 · MOH licence 4800090226</span>
+    <span data-l="ar">مجمع أهرام النهضة الطبي · الرقم الوطني الموحد 7050332910 · ترخيص وزارة الصحة 4800090226</span>
+    <span data-l="bn">আহরাম আল নাহদা মেডিকেল কমপ্লেক্স · CR 7050332910 · MOH লাইসেন্স 4800090226</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    // Section ids: English uses the plain id; other languages use id-lang. Jump to the right one.
+    function jump() {
+      var h = location.hash.slice(1); if (!h) return;
+      var base = h.replace(/-(ar|bn)$/, ''), l = root.lang;
+      var el = document.getElementById(l === 'en' ? base : base + '-' + l);
+      if (el) el.scrollIntoView();
+    }
+    function setLang(l) {
+      root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+      try { localStorage.setItem('ahramSiteLang', l); } catch (e) {}
+      document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+      document.title = { en: 'Policies · Ahram Alnahda Medical Complex', ar: 'السياسات · مجمع أهرام النهضة الطبي', bn: 'নীতিমালা · আহরাম আল নাহদা মেডিকেল কমপ্লেক্স' }[l];
+    }
+    document.querySelectorAll('.langs button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); jump(); }; });
+    // In-page table-of-contents links: route to the current language's section.
+    document.querySelectorAll('.toc a').forEach(function (a) {
+      a.onclick = function (e) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); jump(); };
+    });
+    setLang(root.lang);
+    window.addEventListener('load', jump);
+  })();
+</script>
+</body>
+</html>

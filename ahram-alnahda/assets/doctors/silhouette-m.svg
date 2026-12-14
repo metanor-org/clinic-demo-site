@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Male doctor">
+  <rect width="600" height="750" fill="#eef5ef"/>
+  <circle cx="300" cy="330" r="240" fill="#dbe9df"/>
+  <!-- white coat -->
+  <path d="M30 750 C40 650 110 585 210 560 L390 560 C490 585 560 650 570 750 Z" fill="#ffffff"/>
+  <!-- scrubs and neck -->
+  <path d="M245 560 L300 750 L355 560 Z" fill="#2b7a62"/>
+  <path d="M262 520 L338 520 L350 566 C330 590 270 590 250 566 Z" fill="#17604a"/>
+  <g transform="translate(0 46)">
+  <!-- head -->
+  <ellipse cx="300" cy="350" rx="98" ry="122" fill="#17604a"/>
+  <!-- hair -->
+  <path d="M202 338 C196 250 240 214 300 214 C364 214 406 250 398 338 C390 300 372 280 342 272 C312 290 262 292 232 282 C214 296 206 314 202 338 Z" fill="#0f4a39"/>
+  <!-- ears -->
+  <ellipse cx="202" cy="360" rx="14" ry="26" fill="#17604a"/>
+  <ellipse cx="398" cy="360" rx="14" ry="26" fill="#17604a"/>
+  </g>
+  <!-- stethoscope -->
+  <path d="M212 600 C204 660 230 704 272 712 C302 716 328 710 350 694" fill="none" stroke="#d8b468" stroke-width="9" stroke-linecap="round"/>
+  <path d="M388 600 C394 640 382 676 364 692" fill="none" stroke="#d8b468" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="356" cy="700" r="17" fill="#d8b468"/>
+  <circle cx="356" cy="700" r="7" fill="#b48a3a"/>
+</svg>
