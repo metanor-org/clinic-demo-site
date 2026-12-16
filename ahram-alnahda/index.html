@@ -271,9 +271,10 @@
   .socials.on-dark a { background: rgba(255,255,255,.08); border-color: rgba(227,196,126,.35); color: #fff; }
   .socials.on-dark a:hover { background: var(--gold); color: var(--ink-deep); }
   .foot a:hover { color: var(--green); }
-  .feedback { background: var(--green-pale, #eef5ef); }
-  .feedback .head { margin-inline: auto; text-align: center; }
-  .fb-frame { display: block; width: min(780px, 100%); margin-inline: auto; border: 0; height: 900px; background: transparent; }
+  .fb-ask { text-align: center; padding-bottom: 40px; }
+  .fb-ask a { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-size: .95rem; }
+  .fb-ask a b { color: var(--green); font-weight: 600; }
+  .fb-ask a:hover { border-color: var(--gold); }
   .foot .fb-link { color: var(--green); font-weight: 500; margin-top: 4px; }
   .foot .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .86rem; }
   .foot .legal a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
@@ -607,12 +608,9 @@
     </div>
   </section>
 
-  <section class="feedback" id="feedback">
-    <div class="wrap">
-      <div class="head center"><p class="eyebrow" data-t="fbEye"></p><h2 data-t="fbTitle"></h2><p data-t="fbIntro"></p></div>
-      <iframe class="fb-frame" id="fbFrame" title="Visitor satisfaction survey" loading="lazy"></iframe>
-    </div>
-  </section>
+  <div class="wrap fb-ask" id="feedback">
+    <a href="survey.html"><span data-t="fbAsk"></span> <b data-t="fbGo"></b></a>
+  </div>
 </main>
 
 <footer>
@@ -620,7 +618,7 @@
     <img class="mark" src="assets/logo-mark.png" alt="">
     <div class="foot-cols">
       <div><b data-t="name"></b><span data-t="addr"></span></div>
-      <div><b data-t="fContact"></b><a class="ltr" href="tel:+966557496343">055 749 6343</a><a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a><a class="fb-link" href="#feedback" data-t="fbLink"></a></div>
+      <div><b data-t="fContact"></b><a class="ltr" href="tel:+966557496343">055 749 6343</a><a href="mailto:ahramalnahda@gmail.com">ahramalnahda@gmail.com</a><a class="fb-link" href="survey.html" data-t="fbLink"></a></div>
       <div><b data-t="fFollow"></b><div class="socials"><a href="https://www.facebook.com/ahramalnahda/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8z"/></svg></a><a href="https://www.instagram.com/ahramalnahdaclinic/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6.1-.1-7.6 0-1.5.1-2.8.4-3.9 1.5S2.7 6.6 2.6 8.1c-.1 1.5-.1 6.1 0 7.6.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.1.1 7.6 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.1 0-7.6Zm-2 9.2a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3.1 3.1 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3.1 3.1 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></a><a href="https://www.tiktok.com/@ahramalnahdaclinic" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.2a6.2 6.2 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4Z"/></svg></a><a href="https://www.youtube.com/@AhramAlnahdaMedicalComplex/shorts" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg></a></div></div>
       <div><b data-t="fLic"></b><span data-t="fLicText"></span></div>
     </div>
@@ -669,7 +667,7 @@
       vPhone: 'ফোন ও হোয়াটসঅ্যাপ', vPhoneNote: 'একই নম্বর', vGyn: 'গাইনি ক্লিনিক', vAddr: 'ঠিকানা', addr: 'সুলতানা রোড, জারির বুকস্টোরের পেছনে, আজহারি আবাসিক এলাকা, বীর ওসমান, মদিনা', mapCta: 'গুগল ম্যাপে খুলুন',
       faqTitle: 'সাধারণ প্রশ্ন',
       faq: [['অ্যাপয়েন্টমেন্ট কি লাগবে?', 'না, অ্যাপয়েন্টমেন্ট ছাড়াও আসতে পারেন। আগে হোয়াটসঅ্যাপে বুক করলে অপেক্ষা কম হয়।'], ['ইনস্যুরেন্স চলে কি?', 'আপনার ইনস্যুরেন্সের তথ্য হোয়াটসঅ্যাপে পাঠান, স্টাফ যাচাই করে জানাবেন।'], ['মহিলা ডাক্তার আছেন?', 'হ্যাঁ। স্ত্রীরোগ, শিশু রোগ, জেনারেল মেডিসিন ও চর্মরোগে মহিলা ডাক্তার এবং একজন মহিলা ফিজিওথেরাপিস্ট আছেন।'], ['ফলাফল কীভাবে পাব?', 'ফলাফল হোয়াটসঅ্যাপে পাঠানো হয়, অথবা ক্লিনিকে এসে সরাসরি নিতে পারেন।'], ['বুকে ব্যথা বা শ্বাসকষ্ট হলে কী করব?', 'এটি জরুরি অবস্থা। এখনই ৯৯৭ নম্বরে কল করুন বা নিকটস্থ জরুরি বিভাগে যান।']],
-      fContact: 'যোগাযোগ', fbEye: 'আপনার মতামত', fbTitle: 'রোগী সন্তুষ্টি ও অভিযোগ জরিপ', fbIntro: 'আপনার অভিজ্ঞতা কেমন ছিল জানান। প্রতিটি উত্তর ক্লিনিকের ব্যবস্থাপনা পড়েন এবং সেবা উন্নত করতে ব্যবহার করেন।', fbLink: 'মতামত বা অভিযোগ জানান', legTerms: 'ব্যবহারের শর্তাবলি', legPrivacy: 'রোগীর গোপনীয়তা নীতি', legBooking: 'বুকিং সংক্রান্ত দায়মুক্তি', legMedical: 'চিকিৎসা সংক্রান্ত দায়মুক্তি', legCookies: 'কুকি নীতি', fFollow: 'আমাদের ফলো করুন', fLic: 'নিবন্ধন ও লাইসেন্স', fLicText: 'বাণিজ্যিক নিবন্ধন (CR) নম্বর: 7050332910 · স্বাস্থ্য মন্ত্রণালয় (MOH) লাইসেন্স নম্বর: 4800090226',
+      fContact: 'যোগাযোগ', fbAsk: 'আপনার ভিজিট কেমন ছিল?', fbGo: 'মতামত বা অভিযোগ জানান →', fbLink: 'মতামত বা অভিযোগ জানান', legTerms: 'ব্যবহারের শর্তাবলি', legPrivacy: 'রোগীর গোপনীয়তা নীতি', legBooking: 'বুকিং সংক্রান্ত দায়মুক্তি', legMedical: 'চিকিৎসা সংক্রান্ত দায়মুক্তি', legCookies: 'কুকি নীতি', fFollow: 'আমাদের ফলো করুন', fLic: 'নিবন্ধন ও লাইসেন্স', fLicText: 'বাণিজ্যিক নিবন্ধন (CR) নম্বর: 7050332910 · স্বাস্থ্য মন্ত্রণালয় (MOH) লাইসেন্স নম্বর: 4800090226',
       altLab: 'ল্যাবে টেস্ট টিউব', altBp: 'রক্তচাপ মাপার যন্ত্র', altSteth: 'স্টেথোস্কোপ', altPatient: 'হাসিমুখ একজন রোগী'
     },
     ar: {
@@ -698,7 +696,7 @@
       vPhone: 'الهاتف وواتساب', vPhoneNote: 'نفس الرقم', vGyn: 'عيادة النساء والولادة', vAddr: 'العنوان', addr: 'طريق سلطانة، خلف مكتبة جرير، الأزهري، حي بئر عثمان، المدينة المنورة', mapCta: 'افتح الموقع في خرائط Google',
       faqTitle: 'الأسئلة الشائعة',
       faq: [['هل أحتاج إلى موعد مسبق؟', 'لا، نستقبل المراجعين دون موعد. والحجز المسبق عبر واتساب يقلل وقت الانتظار.'], ['هل تقبلون التأمين؟', 'أرسل بيانات تأمينك عبر واتساب وسيتحقق موظفونا منها.'], ['هل توجد طبيبة؟', 'نعم، طبيبات في النساء والولادة وطب الأطفال والطب العام والجلدية، وأخصائية علاج طبيعي.'], ['كيف أستلم نتائجي؟', 'نرسل النتائج عبر واتساب، أو يمكنك استلامها شخصياً من المجمع.'], ['ماذا أفعل عند ألم الصدر أو صعوبة التنفس؟', 'هذه حالة طارئة. اتصل على 997 أو توجه إلى أقرب قسم طوارئ فوراً.']],
-      fContact: 'التواصل', fbEye: 'رأيك يهمنا', fbTitle: 'استبيان رضا المراجعين والشكاوي', fbIntro: 'شاركنا تجربتك. تطّلع إدارة المجمع على كل رد وتستخدمه لتطوير خدماتنا.', fbLink: 'شاركنا رأيك أو شكواك', legTerms: 'شروط الاستخدام', legPrivacy: 'سياسة خصوصية المرضى', legBooking: 'إخلاء المسؤولية عن الحجز', legMedical: 'إخلاء المسؤولية الطبية', legCookies: 'سياسة ملفات تعريف الارتباط', fFollow: 'تابعونا', fLic: 'السجل والترخيص', fLicText: 'شركة أهرام النهضة · الرقم الوطني الموحد: 7050332910 · ترخيص وزارة الصحة رقم: 4800090226',
+      fContact: 'التواصل', fbAsk: 'كيف كانت زيارتك؟', fbGo: 'شاركنا رأيك أو شكواك ←', fbLink: 'شاركنا رأيك أو شكواك', legTerms: 'شروط الاستخدام', legPrivacy: 'سياسة خصوصية المرضى', legBooking: 'إخلاء المسؤولية عن الحجز', legMedical: 'إخلاء المسؤولية الطبية', legCookies: 'سياسة ملفات تعريف الارتباط', fFollow: 'تابعونا', fLic: 'السجل والترخيص', fLicText: 'شركة أهرام النهضة · الرقم الوطني الموحد: 7050332910 · ترخيص وزارة الصحة رقم: 4800090226',
       altLab: 'أنابيب تحاليل في مختبر', altBp: 'جهاز قياس الضغط', altSteth: 'سماعة طبية', altPatient: 'مريض مبتسم'
     },
     en: {
@@ -727,7 +725,7 @@
       vPhone: 'Phone and WhatsApp', vPhoneNote: 'same number', vGyn: 'Gynecology clinic', vAddr: 'Address', addr: 'Sultanah Road, behind Jarir Bookstore, Al-Azhari residential area, Bir Uthman, Madinah', mapCta: 'Open in Google Maps',
       faqTitle: 'Frequently asked questions',
       faq: [['Do I need an appointment?', 'No, walk-ins are welcome. Booking ahead on WhatsApp shortens your wait.'], ['Do you accept insurance?', 'Send us your insurance details on WhatsApp and our staff will check them.'], ['Is there a female doctor?', 'Yes. We have female doctors in gynecology, pediatrics, general medicine and dermatology, and a female physiotherapist.'], ['How do I get my results?', 'We send your results on WhatsApp, or you can collect them in person at the clinic.'], ['What should I do for chest pain or trouble breathing?', 'This is an emergency. Call 997 or go to the nearest emergency department immediately.']],
-      fContact: 'Contact', fbEye: 'Your feedback', fbTitle: 'Visitor Satisfaction and Complaints Survey', fbIntro: 'Tell us how your visit went. The clinic’s management reads every response and uses it to improve our services.', fbLink: 'Feedback and complaints', legTerms: 'Terms of Use', legPrivacy: 'Patient Privacy Policy', legBooking: 'Appointment Booking Disclaimer', legMedical: 'Medical Disclaimer', legCookies: 'Cookie Policy', fFollow: 'Follow us', fLic: 'Registration and licence', fLicText: 'Commercial Registration (CR) No. 7050332910 · Ministry of Health licence No. 4800090226',
+      fContact: 'Contact', fbAsk: 'How was your visit?', fbGo: 'Share feedback or a complaint →', fbLink: 'Feedback and complaints', legTerms: 'Terms of Use', legPrivacy: 'Patient Privacy Policy', legBooking: 'Appointment Booking Disclaimer', legMedical: 'Medical Disclaimer', legCookies: 'Cookie Policy', fFollow: 'Follow us', fLic: 'Registration and licence', fLicText: 'Commercial Registration (CR) No. 7050332910 · Ministry of Health licence No. 4800090226',
       altLab: 'Test tubes in a laboratory', altBp: 'A blood pressure monitor', altSteth: 'A stethoscope', altPatient: 'A smiling patient'
     }
   };
@@ -955,22 +953,7 @@
     showDone(formDone);
   });
 
-  const setLang = l => { lang = l; try { localStorage.setItem('ahramSiteLang', lang); } catch (e) {} render(); syncSurvey(); };
-  // Survey at the end of the page: same-origin iframe, kept in the page language and sized to its content.
-  function syncSurvey() {
-    const fr = $('fbFrame'); if (!fr) return;
-    const src = `survey.html?embed=1&lang=${lang}`;
-    if (fr.getAttribute('src') !== src) fr.setAttribute('src', src);
-  }
-  (function () {
-    const fr = $('fbFrame'); if (!fr) return;
-    const size = () => { try { const d = fr.contentDocument; if (d && d.body) fr.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
-    fr.addEventListener('load', () => {
-      size();
-      try { new ResizeObserver(size).observe(fr.contentDocument.body); } catch (e) {}
-    });
-    window.addEventListener('message', e => { if (e.data === 'survey-sent') { const top = fr.getBoundingClientRect().top + scrollY - 100; scrollTo({ top, behavior: 'smooth' }); } });
-  })();
+  const setLang = l => { lang = l; try { localStorage.setItem('ahramSiteLang', lang); } catch (e) {} render(); };
   document.querySelectorAll('.langs button').forEach(b => { b.onclick = () => setLang(b.dataset.lang); });
   const pick = $('langPick');
   pick.querySelectorAll('[data-pick]').forEach(b => {
@@ -984,7 +967,7 @@
   const pop = (title, text) => { $('popTitle').textContent = title; $('waPop').querySelector('p').textContent = text; $('waPop').showModal(); };
   $('popClose').onclick = () => $('waPop').close();
   $('waPop').addEventListener('click', e => { if (e.target === $('waPop')) $('waPop').close(); });
-  render(); syncSurvey();
+  render();
 })();
 </script>
 </body>
