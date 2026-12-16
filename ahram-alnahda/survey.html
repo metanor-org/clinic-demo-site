@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap">
 <script>
-  (function(){var l='en';try{var q=(location.search.match(/[?&]lang=(en|ar|bn)\b/)||[])[1];var s=q||localStorage.getItem('ahramSiteLang');if(s==='en'||s==='bn'||s==='ar')l=s;}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();
+  (function(){var l='en';try{var q=(location.search.match(/[?&]lang=(en|ar|bn)\b/)||[])[1];var s=q||localStorage.getItem('ahramSiteLang');if(s==='en'||s==='bn'||s==='ar')l=s;}catch(e){}document.documentElement.lang=l;if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add('embed');document.documentElement.dir=l==='ar'?'rtl':'ltr';})();
 </script>
 <style>
   :root {
@@ -87,6 +87,12 @@
   .ltr { unicode-bidi: isolate; direction: ltr; display: inline-block; }
   footer { border-top: 1px solid var(--line); background: var(--white); padding-block: 22px; color: var(--muted); font-size: .9rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+  html.embed body { background: transparent; }
+  html.embed header, html.embed footer, html.embed .intro h1, html.embed .intro p, html.embed .done .btn { display: none; }
+  html.embed main { width: 100%; padding: 0 2px 8px; }
+  html.embed .intro { background: none; color: var(--muted); padding: 0; margin: 0 0 12px; text-align: center; }
+  html.embed .intro small { color: var(--muted); margin: 0; }
+  html.embed body.sent .intro { display: none; }
   @media (max-width: 560px) {
     .brand span { display: none; }
     fieldset, .q { padding: 16px 14px 16px; }
@@ -312,14 +318,14 @@
     e.preventDefault();
     const t = T[lang], alert = $('alert');
     const first = validate();
-    if (first) { alert.textContent = t.missing; alert.classList.add('show'); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); (first.querySelector('input,textarea') || first).focus({ preventScroll: true }); return; }
+    if (first) { alert.textContent = t.missing; alert.classList.add('show'); if (root.classList.contains('embed') && window.frameElement) { const r = first.getBoundingClientRect(), f = window.frameElement.getBoundingClientRect(); parent.scrollTo({ top: parent.scrollY + f.top + r.top - 120, behavior: 'smooth' }); } else first.scrollIntoView({ behavior: 'smooth', block: 'center' }); (first.querySelector('input,textarea') || first).focus({ preventScroll: true }); return; }
     alert.classList.remove('show');
     const body = new URLSearchParams();
     for (const [k, v] of new FormData($('survey')).entries()) if (String(v).trim()) body.append(k, String(v).trim());
     const btn = $('send'); btn.disabled = true; btn.textContent = t.sending;
     try {
       await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body });
-      document.body.classList.add('sent'); window.scrollTo(0, 0); $('done').focus();
+      document.body.classList.add('sent'); window.scrollTo(0, 0); $('done').focus({ preventScroll: true }); try { parent.postMessage('survey-sent', '*'); } catch (e) {}
     } catch (err) {
       alert.textContent = t.netErr; alert.classList.add('show');
     } finally { btn.disabled = false; btn.textContent = t.send; }
